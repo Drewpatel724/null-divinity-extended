@@ -1,0 +1,12 @@
+[
+  {"shot":1,"id":"scan","title":"The long way round","start":261,"end":441,"still":395,"offset":0,"negative":1,"sourceFrame":18},
+  {"shot":2,"id":"new-second","title":"The one who waves back","start":112,"end":298,"still":221,"offset":180,"negative":2,"sourceFrame":234},
+  {"shot":3,"id":"new-ocean","title":"A glass kite meets your eye","start":1142,"end":1274,"still":1248,"offset":366,"negative":8,"sourceFrame":1182},
+  {"shot":4,"id":"new-breaker","title":"Pin the wave and rewind the sea","start":3611,"end":3911,"still":3827,"offset":498,"negative":10,"sourceFrame":1566},
+  {"shot":5,"id":"new-archive","title":"A door into another universe","start":1081,"end":1183,"still":1118,"offset":798,"negative":12,"sourceFrame":2130},
+  {"shot":6,"id":"new-archive","title":"Close the aperture","start":7351,"end":7477,"still":7413,"offset":900,"negative":14,"sourceFrame":2475},
+  {"shot":7,"id":"new-eater","title":"Use a moon to open the gill","start":1047,"end":1371,"still":1345,"offset":1026,"negative":16,"sourceFrame":2862},
+  {"shot":8,"id":"transit","title":"Break the seed at periapsis","start":4436,"end":4622,"still":4553,"offset":1350,"negative":22,"sourceFrame":4101},
+  {"shot":9,"id":"mirrors","title":"Both arrivals on the glass","start":10187,"end":10331,"still":10249,"offset":1536,"negative":24,"sourceFrame":4550},
+  {"shot":10,"id":"new-first","title":"Aster leaves the light behind","start":3562,"end":3682,"still":3582,"offset":1680,"negative":26,"sourceFrame":4998}
+]

@@ -1,0 +1,80 @@
+# NULL//DIVINITY · Rendering, motion and sound
+
+> **Original campaign archive.** The following audit describes the 15-chapter release at `3368693`. The expanded branch has [five more chapters](docs/SECOND-HAND.md), [revised flight response](docs/RESPONSE.md) and [updated graphics, audio and benchmark notes](docs/ENGINEERING.md).
+
+Raise your left wrist, then stop time. One hand keeps sweeping. The gold hand and its gears stop together. Hold the watch near your helmet and you can hear which clock has stopped. I built the same separation between the pilot and the world into the sky, the ships and the sound of a near miss.
+
+This guide follows the source that reproduces the web release. The numbers below describe simulation steps, geometry, textures and rendering decisions. Actual frame rates depend on the device, view and quality setting.
+
+## From a watch to a black hole
+
+### A clock you can read by ear
+
+The forearm instrument completes a turn in **12 seconds**. The suit hand reads elapsed time, the local hand follows reversible world time and a third hand reads the skiff's own clock during the relevant stages of The Photon Sea. The counter initially reads 7,429. During The Exodus it shows the fleet still afloat, then carries the rescued count forward. [Clock inputs](src/dial.ts) · [Audible ticks](src/chronometry.ts) · [Clock tests](tests/dial.test.ts)
+
+The high-detail mechanism has **96 involute teeth** on five gears. I used a 32-tooth driver with a 12.7 mm pitch diameter, four 16-tooth pinions, a 20° pressure angle and 0.031 mm of backlash. The case, sweep hands and wheels share an indexed mesh. Each vertex carries a part number, so the shader can turn each wheel around its own axis at the right ratio. The simpler mesh omits the cut teeth. A test checks the contact velocities and samples the mating profiles across a full tooth pitch for interference. [Tooth construction](src/escapement.ts) · [Mesh](src/instrument.ts) · [Gear motion](src/shaders/gauge.vert) · [Clearance test](tests/escapement.test.ts)
+
+Both gauntlets retain 15 finger pivots apiece at reduced detail. The index braces against a discharge while the remaining fingers react to grip, speed and reach. The vertex shader anchors each tendon to two moving links and changes its bow as the joint curls. [Hand poses](src/hands.ts#L110-L216) · [Tendon deformation](src/shaders/gauntlet.vert)
+
+### Two views of the same gravity well
+
+From far away, the thin second image of the accretion disk is the hard part. Up close, moving the observer changes the apparent size of the shadow and how often the light path intersects the disk. I use separate numerical tables for those two situations.
+
+| | Opening sky | The Photon Sea |
+|---|---|---|
+| What varies | 1,024 impact parameters, concentrated near the critical ray | 27 observer radii × 384 launch angles, concentrated near the photon orbit |
+| What gets stored | 768 angular samples per row, including inverse radius and light deflection | 288 inverse-radius slots per path over 3π radians, plus a separate escape-angle map |
+| Table capacity | 786,432 two-channel texels | 10,368 paths and 2,985,984 radial sample slots |
+| What the shader queries | Two disk crossings, half a turn apart | Three candidate crossings, at φ, φ + π and φ + 2π |
+
+The opening integrator uses the Schwarzschild radius as its length unit. The close view solves the equivalent orbit equation in units of GM/c² with a fourth-order Runge–Kutta integrator. Some rays escape or fall in before the last sample. The table stores those outcomes so the shader can spend its time on the gas, light and motion of the disk. [Distant solver](src/sky.ts#L8-L35) · [Opening shader](src/shaders/sky.frag#L66-L111) · [Near solver](src/voyage/umbra/rays.ts) · [Near shader](src/voyage/umbra/river.frag#L128-L167)
+
+The near map splits scaled values into integer and fractional parts in two half-float channels. The minimum 3D texture size guaranteed by WebGL 2 is 256 texels per side. Below the required 384, I use a 2D texture array and interpolate neighbouring layers in the shader. The [regression test](tests/umbra-paths.test.ts) compares both layouts and checks selected rays against integration at **16 times the angular resolution**. [Capability check](src/voyage/umbra/view.ts) · [Layer sampling](src/voyage/umbra/river.frag#L27-L43)
+
+**Where the physics is approximate.** The light tables solve Schwarzschild orbits. The shader approximates spin displacement and twist. The flight model separately uses an equatorial rotating-hole metric with a dimensionless spin of 0.867 to derive clock rates and orbital drag. Distance and light travel time are compressed for play. A 2,048-slot history supplies delayed views of the skiff. The return signal follows an authored quadratic curve with a 64-segment distance table, so the pulse and its wake travel together through a bend. [Flight model and signal path](src/voyage/umbra/gravity.ts) · [Delayed image](src/voyage/umbra/sim.ts#L150-L177) · [Pulse](src/voyage/umbra/signal.ts)
+
+## What changes when the player moves
+
+**The star has a surface.** A 5,120 × 2,560 [star field](assets/firmament.webp) provides the distant reference. At full detail the shader integrates two samples through a nearby turbulent shell, so bright gas shifts against distant stars as the pilot translates. The photosphere has convection cells, drifting spots, limb darkening and four animated prominence arches. The home storm system defines ten ellipsoidal cloud banks and four lightning routes. The sky draws after opaque structures, letting the depth buffer reject parts of the sky hidden by the skyline. [Sky pass](src/sky.ts#L92-L101) · [Stellar shader](src/shaders/corona.glsl) · [Weather](src/weather.ts) · [Cloud shading](src/shaders/vapor.frag)
+
+**A rail can eclipse the sun.** On supported high-detail desktop settings the home renderer follows the pilot with a 1,536 × 1,536 shadow crop aligned to a stable texel grid. It retains the original instance transforms so geometry behind the camera can still cast a shadow. At each filtered sample, the shader estimates the depth of the receiver's actual plane, helping thin fins keep their shadows on sloped hulls. The glare calculation tests ten opposing pairs of points across the stellar disk at the sky quad's vertices. A narrow gap can reveal part of the flare. [Shadow camera](src/penumbra.ts) · [Receiver filter](src/shaders/penumbra.glsl) · [Flare visibility](src/solar.ts) · [Stability tests](tests/penumbra.test.ts)
+
+**The fracture shows two ages from one viewpoint.** When the era changes, I render the previous age through a view of the same simulation, draw the new age and join the two along a moving edge divided into 71 angular sectors. The gauntlets are drawn afterwards, so the seam passes behind them. The old image uses 81% of the width and height, about 66% of the pixels. The wave lasts 0.64 seconds, with the extra render used for the first 87% of the wave. Full detail and stereo refresh that view as the camera moves. Reduced-detail desktop mode caches it once per fracture. [Timing](src/gravity.ts#L560) · [Pass order](src/view.ts#L182-L226) · [Seam](src/shaders/fracture.frag) · [Render targets](src/optics.ts)
+
+**The fleet has two different jobs.** At home, 680, 920 and 1,120 hulls ride three tilted orbital bands. These 2,720 distant silhouettes share their bands' motion. During The Exodus, **2,048 rescue craft** each have a permanent identity, inertia, heat and a record of which way they went. Guidance steps at 30 Hz with 180 history slots. A 192-point trail samples the pilot's route every six metres. The renderer ranks craft by apparent size, gives the finest models to as many as nine nearby vessels at full detail, and keeps a margin for exhaust entering from off screen. [Orbital bands](src/cosmos.ts#L265-L312) · [Fleet state](src/voyage/shoal/fleet.ts) · [Visibility and detail](src/voyage/shoal/visibility.ts) · [Ship rendering](src/voyage/shoal/skiffs.ts)
+
+## Three places to slow down
+
+**Vesper.** Turn around beneath the hanging city and there are another 86 spires behind you. Look at the same crown in two eras and a commuter terminal becomes a barbed hive. In the Past, try a gentle landing on the train roof. The suit rides with the moving deck. In drift mode, leaving the train can pass its velocity to the pilot. Fly close to a lit window and a tiny inhabitant may look up and wave. The room and its occupants are drawn in the window shader at different depths, with the pilot's position driving the gesture. [Skyline](src/cosmos.ts#L39-L103) · [Train contact](src/train.ts#L119-L155) · [Rooms and gestures](src/shaders/domicile.frag)
+
+**The Armada.** Nine large pressure hulls have machinery built for close inspection. Follow a coolant line, approach a drive throat or fly between the two tips of a bow. The armour's solid backing provides triangles for light, suit contact and shot impacts. The renderer budgets long thin pipes by projected width and can skip fittings hidden behind a solid spine. Culling leaves the permanent collision frames intact. [Ship construction](src/shipyards.ts) · [Boost, clearance and culling tests](tests/shipyards.test.ts)
+
+**The cathedral.** I put nine little worlds on three inclined orbits around the glass sphere. They share one indexed mesh, down to the gap in the giant's rings. A ray refracts at both faces of the glass. The shader samples just the section inside the tilted spiral galaxy, using seven steps at full quality and three at reduced detail. Six streams carry up to 1,420 grains into the sphere. Each grain follows world time, so you can stop it and watch it retrace its path. [Lantern](src/cathedral.ts) · [Orbits and streams](src/orrery.ts) · [Glass and spiral](src/shaders/pocket.frag)
+
+## Details to look for on each excursion
+
+The [chapter list](src/chapters.ts) pairs nine home chapters with six excursions. Each excursion has a [simulation factory](src/voyage/route.ts) and a [scenery factory](src/voyage/map.ts). The renderer builds the active excursion and releases its scene on departure.
+
+| Where to look | What to watch for |
+|---|---|
+| **The Tidal Refuge** | The engineer behind the pressure glass reaches for a target. The arm is solved from the wrist in the window's coordinate frame. Both detail levels share the same skeleton, eye line and lamp movement. The curved street plan outside also determines where trees and houses can grow. [Gesture](src/voyage/pelagos/gesture.ts) · [Engineer](src/voyage/pelagos/engineer.ts) · [Plots](src/voyage/pelagos/plots.ts) |
+| **The Hollow Saint** | A released fibre sends two damped waves in opposite directions, reflecting at its fixed ends. The iris membranes follow the wake during reversal. As an eye enters a cloud, the renderer switches to its exit surface to avoid losing the cloud at the near clipping plane. [String equation](src/voyage/pellicle/frame.ts#L52-L63) · [Membranes](src/voyage/pellicle/canopy.ts) · [Cloud volumes](src/voyage/pellicle/weather.ts) |
+| **The Exodus** | Watch a rescue ship close up, then pull back to follow the full group. Four levels of hull detail share the fleet's position and course data. The little foil bird's trajectory preview and actual throw use the same analytic solution for wind and drag in the moving ship's frame. [Hull detail](src/voyage/shoal/skiffs.ts) · [Folds](src/voyage/shoal/origami.ts) · [Flight](src/voyage/shoal/bird.ts) |
+| **A World in a Drop** | Follow the bridges and trains along the curvature of Ione. The route uses distances along and across a great circle. A 2,048 × 2,048 shadow atlas covers the settlements at one metre per texel. The same street map appears when the planet fits in a hand. [Route](src/voyage/vespers/course.ts) · [Railways](src/voyage/vespers/bridges.ts) · [City atlas](src/voyage/vespers/estuary.ts) |
+| **The Palimpsest** | Two archive cells can start at the same XYZ position and differ only in W. Rotations in the XW, YW and ZW planes followed by perspective projection through the fourth axis let the stacks braid through each other. [Geometry](src/voyage/parallax/archive.ts#L90-L126) · [Rotations](src/voyage/parallax/light.ts) · [Projection](src/voyage/parallax/vault.vert) |
+| **The Photon Sea** | The full scene adds 176 instanced gas ribbons and 7,680 dust motes to the disk. Close to the vessel, a separate 1,024 × 1,024 shadow map follows the gauge mechanism as it dives. [Plasma](src/voyage/umbra/wind.ts) · [Gauge lighting](src/voyage/umbra/raking.ts) |
+
+Back in **The Interval**, a mirrored camera renders the sea reflection at up to 59% of each screen dimension, with a budget of roughly 320,000 pixels. Cloth visibility accounts for both the direct and reflected views of the 23 witnesses. As time resumes, nearby figures flanking the keeper count on strands of 13 beads, with the free hand anticipating each pull. [Sea reflection](src/sea.ts) · [Witness placement](src/witness-contact.ts) · [Counting and cloth](src/witnesses.ts#L302-L456)
+
+## Keeping sight, motion and sound together
+
+**Surface detail.** Reusable patterns stamp structural parts into instanced batches. A deterministic 1,024 × 1,024 alloy texture packs surface slopes, cavity shading and roughness. Its generator uses seed 7,429 and cuts 870 fine scratch strokes into the plates. A separate panel atlas supplies the architectural marks and window lights. [Instancing](src/forge.ts) · [Alloy](src/surface.ts) · [Panel atlas](src/metal.ts) · [Material shader](src/shaders/forged.frag)
+
+**Audio.** The Web Audio mixer draws from 14 MP3 assets and synthesizes selected shell, glass and switch impacts from damped vibration modes. Off-suit cues can use stereo position, a rear low-pass filter, Doppler shifts and distance delays capped at 117 ms. In the home debris field, the suit checks relative motion up to 0.24 seconds ahead for near misses, including when a body is frozen or reversing. Stasis and reverse move the music filter toward 380 Hz and 950 Hz respectively. [Mixer](src/audio.ts) · [Near misses](src/acoustics.ts#L47-L70) · [Impact synthesis](src/chime.ts)
+
+**WebXR.** One simulation step feeds the headset's individual eye views. Each gets its own projection, viewport and tracked camera. Grip and aim poses are tracked separately. Physical movement uses the suit's collision radius, and a 30° snap turn requires the stick to return toward neutral. The left wrist starts ticking audibly when the dial faces the eyes within a 95–426 mm viewing range. A wider release threshold keeps small hand movements from cutting off the sound. [Headset loop](src/headset.ts) · [Tracking and sightline](src/rig.ts) · [Stereo and input tests](tests/rig.test.ts)
+
+**Graphics budgets.** The game uses TypeScript, Three.js and WebGL 2. Its 105 standalone shader files break down into 70 fragment shaders, 29 vertex shaders and six shared GLSL files. Additional shaders live inline. Instance culling compacts visible matrices and colours into the part of each buffer sent to the GPU. The optics pipeline selects half-float colour where supported, queries available 2× or 4× multisampling and defers intermediate resolves. Reduced detail samples three bloom levels in place of five. [Culling](src/culling.ts) · [Optics](src/optics.ts) · [Final composite](src/shaders/composite.frag)
+
+The [desktop loop](src/main.ts#L90-L116) skips hidden tabs, redraws paused scenes only when needed and handles WebGL context loss and restoration. Automatic quality controls geometry detail separately from resolution. The controller can reduce linear resolution by 15% after 24 frames if smoothed frame time exceeds 28 ms. Recovery uses a longer window of over 145 frames below a 19 ms mean threshold, with scale increases of 7.5% and separate cooldowns for restoring geometry. Those are controller settings. The [resolution tests](tests/resolution.test.ts) feed it synthetic timings, and the [tracking tests](tests/rig.test.ts) use simulated poses. Neither establishes sustained frame rates or physical headset compatibility. [Quality controller](src/resolution.ts) · [View budgets](src/view.ts)
+

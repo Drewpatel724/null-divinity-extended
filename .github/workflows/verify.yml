@@ -1,0 +1,29 @@
+name: Verify game
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check:tools
+      - run: npm test
+      - run: npm run build
+      - run: VISIT=1 ./node_modules/.bin/tsx tools/odyssey.ts 60
+      - run: npm run test:flight
+      - run: npm run test:choices
+      - run: npm run test:cadence
+      - run: npm run test:rendezvous
+      - run: npm run test:reveal
+      - run: npm run test:expansion
+      - run: npm run test:cut
+      - name: Verify the standalone and browser builds
+        run: sha256sum --check release.sha256

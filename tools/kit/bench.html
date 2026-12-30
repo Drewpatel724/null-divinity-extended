@@ -1,0 +1,53 @@
+<a class="skip" href="#settings">Skip to run options</a>
+<header class="top frame">@MARK@<small>Private edition &nbsp; / &nbsp; WebGL 2</small></header>
+<main class="frame" id="main">
+  <div class="heading"><div><div class="eyebrow">Engineering &nbsp; / &nbsp; Chapters 16–20</div>
+    <h1>Flight benchmark</h1></div>
+    <p>Fly the seven scenes measured on Voyager. This test runs in your browser and keeps its results on this device.</p>
+  </div>
+  <div class="grid">
+    <div class="screen">
+      <div class="viewport" id="view">
+        <img id="still" src="@OCEAN@" alt="Game still of a glass kite above the flooded city.">
+        <div class="slate" id="slate"><span class="label">Reference still &nbsp; / &nbsp; 17</span><strong>The Ocean Above</strong></div>
+      </div>
+      <div class="state"><span id="status" role="status">Ready to fly</span><span id="progress"></span></div>
+      <div class="track"><i id="meter"></i></div>
+      <div class="graphics" id="device">WebGL 2 with hardware acceleration recommended.</div>
+    </div>
+    <form id="settings">
+      <div class="setting"><label for="scene">Flight path</label><select id="scene"><option value="all">All seven scenes</option></select></div>
+      <div class="row">
+        <div class="setting"><label for="resolution">Image size</label><select id="resolution">
+          <option value="1920">1920 × 1080</option><option value="1280">1280 × 720</option>
+          <option value="960">960 × 540</option><option value="640">640 × 360</option><option value="320">320 × 180</option>
+        </select></div>
+        <div class="setting"><label for="mode">Detail</label><select id="mode"><option value="auto">Auto</option><option value="cinematic">Cinematic</option><option value="performance">Performance</option></select></div>
+      </div>
+      <div class="setting"><label for="length">Sample length</label><select id="length">
+        <option value="240">Full · 35 warm-up + 240 timed</option>
+        <option value="60">Short · 12 warm-up + 60 timed</option>
+        <option value="12">Check · 3 warm-up + 12 timed</option>
+      </select></div>
+      <div class="actions"><button type="submit" id="start">Run benchmark &nbsp; →</button>
+        <button type="button" id="stop" hidden>Stop run</button>
+        <button type="button" id="download" disabled>Save JSON</button></div>
+      <p class="hint">Keep this tab visible until the run ends. Results include the reported image sizes. Auto can reduce them during a run.</p>
+    </form>
+  </div>
+  <section class="reading" aria-labelledby="heading">
+    <div class="split"><h2 id="heading">Frame times</h2><div class="source"><span id="kind">Voyager reference · NVIDIA L4</span><button type="button" id="reference" hidden>Show L4 reference</button></div></div>
+    <div class="rail" role="region" aria-label="Timing results" tabindex="0">
+      <table><thead><tr><th>Scene</th><th>Rendered size</th><th>Mean FPS</th><th>Interval p95</th><th>Worst</th><th>GPU p95</th><th>Cold</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <p class="note" id="context"></p>
+    <details><summary>How to read the results</summary>
+      <div class="story"><div><h3>The flight</h3><p>Every scene starts in an isolated preview. The same pilot used for the reveal advances to a chapter-relative frame and follows the controls at one 1/60 second step per browser callback. The game draws each frame. Audio, video encoding and the visor are off. The preview has no access to your campaign. The last picture appears after timing finishes.</p></div>
+      <div><h3>The timing</h3><p>All durations are milliseconds. Cold measures the first draw of the selected scene and its GPU synchronization, after the initial load. Mean FPS uses measured elapsed time. Interval p95 is the time at or below which 95% of the sampled callback intervals fell. For 60 FPS the budget is 16.67 ms. GPU p95 requires timer queries. A dash means that value was unavailable.</p></div>
+      <div><h3>The comparison</h3><p>The reference used headless Chromium 161 on an NVIDIA L4 at 1920 × 1080, 35 warm-up frames and 240 timed callbacks per scene. It preceded the last input and HUD fixes. The local test runs the final diagnostic build in a scaled preview. Display refresh, browser limits on embedded previews, thermal limits and driver settings affect results. The browser can mask the true GPU name. Short samples are useful for setup only.</p></div></div>
+    </details>
+  </section>
+</main>
+<footer class="foot frame"><small>NULL//DIVINITY &nbsp; / &nbsp; The Second Hand</small><span>Local test &nbsp; · &nbsp; No upload</span></footer>

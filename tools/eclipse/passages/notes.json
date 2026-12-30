@@ -1,0 +1,217 @@
+{
+  "home-0": {
+    "line": "Watch the two clocks when the courier breaks apart. The pilot can still move among the fragments.",
+    "marks": [
+      [199,"burst","The courier breaks"],
+      [226,"stasis","The world stops"],
+      [428,"grip","Grip a fragment"],
+      [485,"throw","Release it"],
+      [558,"reverse","Run time backwards"],
+      [621,"accelerate","Run time faster"]
+    ]
+  },
+  "home-1": {
+    "line": "The city hangs upside down. Its generator still works in the Past, high above the wreckage.",
+    "marks": [
+      [838,"drain","Absorb the stellar seed"],
+      [907,"voice","A voice on the radio"],
+      [1023,"shift","Enter the Past"],
+      [1330,"drain","Divert the power"]
+    ]
+  },
+  "pelagos": {
+    "line": "A city without sunrise needs both a mirror and a little gravity. Follow the pilot’s long pull along the rim.",
+    "marks": [
+      [2401,"shift","Reach into the Past"],
+      [3214,"break","Free the mirror"],
+      [3326,"grip","Take it in tow"],
+      [4495,"stasis","Hold time at the dock"],
+      [4722,"grip","Pull on the rim"],
+      [5919,"ward","Set out for the focus"],
+      [7607,"drain","Leave the habitat"]
+    ]
+  },
+  "home-2": {
+    "line": "A wreck can become a projectile. The gap between release and impact is seven frames.",
+    "marks": [
+      [7988,"shift","Return to the Present"],
+      [8141,"grip","Take hold of the wreck"],
+      [8222,"throw","Let go"],
+      [8229,"break","The seal breaks"]
+    ]
+  },
+  "pellicle": {
+    "line": "The way through the wreck opens to sound. Catch the returning wave, then follow the vibration of a living string.",
+    "marks": [
+      [10199,"notify","Call into the darkness"],
+      [11048,"sonar","A travelling wave"],
+      [11333,"stasis","Suspend the echo"],
+      [11440,"grip","Catch it"],
+      [12776,"grip","Draw the nerve"],
+      [13091,"throw","Sound the string"],
+      [14348,"phase","Follow its gaze"]
+    ]
+  },
+  "home-3": {
+    "line": "The iris opens and closes on world time. Stop its blades at the right instant and a narrow gap holds.",
+    "marks": [
+      [16005,"shift","Enter the Future"],
+      [16170,"stasis","Stop the blades"],
+      [16251,"ward","Clear the iris"]
+    ]
+  },
+  "shoal": {
+    "line": "An entire migration follows the pilot’s wake. One hospital ship will need a second chance.",
+    "marks": [
+      [16989,"drain","Divide the fleet"],
+      [17727,"heal","Close ranks"],
+      [18155,"break","A ship in trouble"],
+      [18790,"reverse","Reverse the damage"],
+      [18990,"grip","Tow the ark"],
+      [19173,"throw","Into the updraft"],
+      [20491,"stasis","Hold the storm still"],
+      [21006,"drain","Count the families"]
+    ]
+  },
+  "home-4": {
+    "line": "The grip on a piece of debris lasts just one frame. Step through the throw before the wardens close in.",
+    "marks": [
+      [21211,"bird","Keep the folded bird"],
+      [21425,"grip","Grip debris"],
+      [21426,"throw","Release it"],
+      [21636,"shift","Change age"],
+      [21805,"break","The last warden falls"]
+    ]
+  },
+  "vespers": {
+    "line": "A world fits inside a drop. Each crossing opens a fresh chart until the pilot can reach out and change Ione’s orbit.",
+    "marks": [
+      [22420,"drain","Find the speck"],
+      [22520,"jump","Inside the drop"],
+      [24016,"jump","Through the mirror"],
+      [24403,"grip","Catch Ione"],
+      [24833,"throw","Set the new course"],
+      [26422,"accelerate","Speed through the orbit"],
+      [27047,"jump","Return to Ione"]
+    ]
+  },
+  "home-5": {
+    "line": "The rings surround a universe small enough to take in one hand. Watch the objective move far beyond the pilot.",
+    "marks": [
+      [28337,"arrive","Approach the choir"],
+      [28589,"drain","Absorb the pocket universe"]
+    ]
+  },
+  "parallax": {
+    "line": "The pilot leaves two histories in the chamber. A brief pause lets their echoes line up at the crossing.",
+    "marks": [
+      [29376,"grip","Lift the gold weight"],
+      [30189,"shift","Find the blue weight"],
+      [30805,"reverse","Unwind the seal"],
+      [30938,"grip","Carry blue"],
+      [31714,"shift","Enter the Future"],
+      [32342,"stasis","Catch both echoes"],
+      [32883,"voice","Reach for the reflection"]
+    ]
+  },
+  "home-6": {
+    "line": "A volley fired during stasis waits in the air. The pilot can change position between shots.",
+    "marks": [
+      [33728,"shift","Face the Past"],
+      [34061,"shift","Enter the Future"],
+      [34067,"stasis","Suspend the fight"],
+      [34134,"spool","Bank the first lance"],
+      [34237,"burst","Release the volley"],
+      [34374,"shift","Back to the Present"],
+      [34678,"ending","The Custodian yields"]
+    ]
+  },
+  "umbra": {
+    "line": "Light curves around the dark centre. The route bends too, tracing the long way back to a second clock.",
+    "marks": [
+      [35806,"drain","Take the far clock"],
+      [37665,"grip","Catch the diving skiff"],
+      [38574,"throw","Ride the current"],
+      [39942,"heal","Find the earlier light"],
+      [40236,"ward","Follow the signal"],
+      [41994,"shore","The last transmission"]
+    ]
+  },
+  "home-7": {
+    "line": "Gravity takes over. The black hole’s centre remains well beyond the end of this track. The crossing comes at its horizon.",
+    "marks": [
+      [42371,"arrive","Begin the plunge"],
+      [42762,"exit","Last frame outside"]
+    ]
+  },
+  "home-8": {
+    "line": "At the last universe, watch the controls fall quiet. Leaving it alone takes longer than reaching for it.",
+    "marks": [
+      [42763,"horizon","Across the horizon"],
+      [42836,"voice","A familiar warning"],
+      [43201,"voice","The last approach"],
+      [43513,"ending","Open hands"]
+    ]
+  },
+  "second": {
+    "line": "A hand moves behind Aster’s window. Soon a single clock can run while the rest of the harbour stands still.",
+    "marks": [
+      [44684,"stasis","The harbour stops"],
+      [44797,"waved","Answer the wave"],
+      [45070,"loan","Wind the harbour clock"],
+      [45258,"throw","Release the weight"],
+      [45565,"break","The shock"],
+      [45910,"loan","Lend time to Aster"],
+      [46243,"fold","Enter the clock"]
+    ]
+  },
+  "ocean": {
+    "line": "A sea hangs over the city. Two sluices can turn its falling wave aside if the pilot reaches them in the right age.",
+    "marks": [
+      [47928,"sonar","Sound the bell"],
+      [49383,"stasis","Suspend the breaker"],
+      [49595,"loan","Wake the pump"],
+      [49910,"grip","Pull the western tide"],
+      [50198,"shift","Find the intact sluice"],
+      [50436,"grip","Pull the eastern tide"],
+      [50828,"loan","Lend time to the nursery"],
+      [51542,"shore","Return the tide"]
+    ]
+  },
+  "archive": {
+    "line": "The watch is large enough to enter. Each time the pilot passes through the dial, the map takes a new origin.",
+    "marks": [
+      [52784,"jump","Inside the first memory"],
+      [53454,"loan","Wake Aster’s echo"],
+      [54101,"jump","Into the next cell"],
+      [54646,"reverse","Reverse the movement"],
+      [54916,"loan","Wind the escapement"],
+      [55900,"jump","Through the third dial"],
+      [56315,"grip","Draw the fingers shut"]
+    ]
+  },
+  "eater": {
+    "line": "A gravity assist opens the way through a living wall. Farther in, two small clocks can change what survives.",
+    "marks": [
+      [58210,"grip","Grasp the shard"],
+      [58361,"throw","Send it past the moon"],
+      [58563,"burst","The flare"],
+      [61241,"loan","Lend time to the brood"],
+      [61787,"loan","Start the bypass heart"],
+      [62242,"reverse","Reverse the pulse"],
+      [62633,"break","Sever the tether"]
+    ]
+  },
+  "morning": {
+    "line": "The harbour still has the paper bird. The pilot can bring it to the pier, then make one last choice about time.",
+    "marks": [
+      [63382,"loan","Wake the beacon"],
+      [63539,"shore","Call the families"],
+      [63758,"notify","Visit Aster"],
+      [64456,"grip","Take the bird"],
+      [64824,"phase","At the pier"],
+      [65091,"dawn","The choice"],
+      [65673,"shore","Over the water"]
+    ]
+  }
+}

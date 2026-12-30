@@ -1,0 +1,172 @@
+<a class="skip" href="#instrument">Skip to playback</a>
+<header class="frame top">
+  <div class="brand">
+    <a href="START-HERE.html" aria-label="NULL DIVINITY, start here">@MARK@</a>
+    <h1>Passage <span>Flight log</span></h1>
+  </div>
+  <nav aria-label="Edition">
+    <a href="Screening-Room.html">Screening room</a>
+    <a class="campaign" href="NULL-DIVINITY-Penumbra.html" target="_blank" rel="noopener">Play<span> the game</span> @UPRIGHT@</a>
+  </nav>
+</header>
+<main class="frame">
+  <noscript>Enable JavaScript to follow the map. You can also open Passage.mp4 directly if you have a local copy.</noscript>
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="View">
+      <button id="flight" aria-pressed="true">Flight map</button>
+      <button id="picture" aria-pressed="false">Open film</button>
+    </div>
+    <span class="label" id="scope">20 chapters · 18m 35s · 60 fps</span>
+    <a href="#guide" id="help">Reading the map</a>
+  </div>
+  <div id="instrument" tabindex="-1">
+    <div id="plot">
+      <canvas id="chart" tabindex="0" role="img" aria-label="Three-dimensional flight path. Drag to turn the map or use arrow keys. Select a point on the path to visit it."></canvas>
+      <div id="ring" role="group" aria-label="Choose a chapter"></div>
+      <div class="chartHead">
+        <span class="label" id="sector">Local chart</span>
+        <span id="scale"></span>
+      </div>
+      <div class="chartKey" aria-hidden="true"><span class="traveller">Pilot</span><span class="target">Objective</span></div>
+      <div id="hint">Drag to turn</div>
+      <div id="viewTools" role="group" aria-label="Map orientation">
+        <button id="fit" title="Restore the original view" aria-label="Reset view">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg>
+        </button>
+        <button id="over" aria-pressed="false" title="View from above" aria-label="View from above">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-6 9 6-9 6-9-6Zm0 5 9 6 9-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <section id="cinema" aria-label="Passage, complete campaign film" hidden></section>
+    <section id="chapterPanel" aria-label="Current chapter">
+      <div class="chapterNav">
+        <label for="list"><span class="label" id="ordinal">Chapter 01 / 20</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <select id="list" aria-label="Choose a chapter"></select>
+        </label>
+        <div class="pairs">
+          <button id="prev" title="Previous chapter ([)" aria-label="Previous chapter" aria-keyshortcuts="[">@ARROW@</button>
+          <button id="next" title="Next chapter (])" aria-label="Next chapter" aria-keyshortcuts="]">@ARROW@</button>
+        </div>
+      </div>
+      <h2 id="title" aria-live="polite"></h2>
+      <p id="story"></p>
+    </section>
+    <section id="readings" aria-label="Flight readings">
+      <dl class="meters">
+        <div><dt>World time</dt><dd><span id="world"></span><i>s</i></dd><dd id="mode"></dd></div>
+        <div><dt id="secondLabel">Chapter time</dt><dd><span id="clock"></span><i>s</i></dd><dd id="clockState"></dd></div>
+      </dl>
+      <dl class="controls">
+        <div><dt>Speed</dt><dd><span id="speed"></span> m/s</dd></div>
+        <div><dt>Actions held</dt><dd id="held"></dd></div>
+      </dl>
+    </section>
+    <section id="milestones" aria-label="Chapter events">
+      <h3 class="label">Moments <span id="number"></span></h3>
+      <div id="stops"></div>
+    </section>
+    <section id="transport" aria-label="Playback controls">
+      <div id="strip">
+        <canvas id="ribbon" aria-hidden="true"></canvas>
+        <div id="cursor"></div>
+        <div id="probe" aria-hidden="true" hidden></div>
+        <input id="scrub" type="range" aria-label="Position in chapter" min="0" max="837" value="0">
+      </div>
+      <div class="actions">
+        <div class="steps">
+          <button id="back" title="Back one frame" aria-label="Back one frame" aria-keyshortcuts="ArrowLeft">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg>
+          </button>
+          <button id="toggle" title="Play (Space)" aria-label="Play" aria-keyshortcuts="Space K">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="play" d="M6 4v16l14-8Z"/><path hidden id="pause" d="M6 4h4v16H6Zm8 0h4v16h-4Z"/></svg>
+          </button>
+          <button id="forward" title="Forward one frame" aria-label="Forward one frame" aria-keyshortcuts="ArrowRight">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg>
+          </button>
+        </div>
+        <span id="time" title="Minutes, seconds and frames"></span>
+        <span id="frame"></span>
+        <select aria-label="Playback rate" id="rate">
+          <option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option>
+          <option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+        </select>
+        <button id="sound" aria-label="Mute film" title="Mute film" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+            <path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+            <path id="quiet" hidden d="M16 9l6 6m0-6-6 6"/>
+          </svg>
+        </button>
+        <button id="save" aria-pressed="false" aria-label="Bookmark frame" aria-keyshortcuts="B" title="Bookmark frame (B)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg><span>Bookmark</span>
+        </button>
+      </div>
+    </section>
+  </div>
+  <div class="links">
+    <div id="attach">
+      <input type="file" hidden accept=".mp4,video/mp4" id="file">
+      <button id="choose">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5h7l2 2h9v2M2 10h20l-2 9H4Z"/></svg>
+        <span id="chooseLabel">Choose film</span>
+      </button>
+      <p role="status" id="status">The map works on its own. Drop Passage.mp4 here or place it beside this page.</p>
+    </div>
+    <a id="visit" href="NULL-DIVINITY-Penumbra.html" target="_blank" rel="noopener"><span>Play campaign</span>@UPRIGHT@</a>
+  </div>
+  <p class="sr-only" aria-live="polite" id="notice"></p>
+  <section id="bookmarks" hidden>
+    <h2>Bookmarks <span id="count"></span></h2>
+    <div id="saved"></div>
+    <p id="storage"></p>
+  </section>
+  <details id="readout">
+    <summary>Flight data</summary>
+    <div class="log">
+      <dl id="columns">
+        <div><dt>Position · m</dt><dd id="xyz"></dd></div>
+        <div><dt>Gaze · unit vector</dt><dd id="vector"></dd></div>
+        <div><dt>Objective · m</dt><dd id="goal"></dd></div>
+        <div><dt>Suit integrity</dt><dd id="hp"></dd></div>
+      </dl>
+      <form id="direct">
+        <label for="jump">Frame</label><input type="number" id="jump" required min="0" step="1" inputmode="numeric">
+        <button type="submit">Go @ARROW@</button>
+        <button type="button" id="csv">Save chapter CSV @DOWN@</button>
+      </form>
+    </div>
+    <p>Frames start at zero. Positions use the local X, Y and Z axes. The pilot’s gaze can turn independently of flight direction. Speed measures the suit’s velocity in the simulation. The opening fall also moves the pilot before the controls engage.</p>
+  </details>
+  <details id="guide">
+    <summary>Reading the map</summary>
+    <div class="guide">
+      <section>
+        <h3>One crossing</h3>
+        <p>A pilot using the game’s controls flew this route in a single take. Each of the twenty chapters has an equal arc on the dial. Select a number to visit its first frame. The optional Penumbra rescue has a separate film in the <a href="Screening-Room.html?film=alcyone">screening room</a>.</p>
+      </section>
+      <section>
+        <h3>Position and aim</h3>
+        <p>Gold traces the path behind the pilot. Blue shows the way ahead. The arrow points along the pilot’s gaze. The diamond marks the game’s objective, even when its cue is hidden in play. Drag the chart to see depth or tap the path to pause there. Large changes of origin open a fresh chart.</p>
+      </section>
+      <section>
+        <h3>Two clocks</h3>
+        <p>Chapter time advances with the film. Each world can reset its own clock, stop or run backwards. When the pilot lends time, the recipient’s clock replaces chapter time. The dial shows speed on a common scale. The graph below magnifies each chapter’s own range. Gold bands mark stasis, red marks reversal and violet marks acceleration.</p>
+      </section>
+      <section>
+        <h3>Moving through time</h3>
+        <p>Use <kbd>K</kbd> to play or pause, <kbd>←</kbd> and <kbd>→</kbd> to step a frame, or hold <kbd>Shift</kbd> to step a second. On the map, arrows turn the view. Use <kbd>[</kbd> and <kbd>]</kbd> to change chapters. <kbd>B</kbd> bookmarks a frame. The counter reads minutes, seconds and frames at 60 frames per second.</p>
+      </section>
+    </div>
+  </details>
+  <div id="drop" hidden>Drop Passage.mp4 to follow the flight</div>
+</main>
+<footer class="frame foot">
+  <small>NULL DIVINITY &nbsp; // &nbsp; Passage</small>
+  <nav aria-label="Flight files">
+    <a id="track" download="Passage.chapters.vtt">Chapter track @DOWN@</a>
+    <a href="Screening-Room.html">Screening room</a><a href="START-HERE.html">Start here</a>
+  </nav>
+</footer>
+<script id="data" type="application/json">@DATA@</script>

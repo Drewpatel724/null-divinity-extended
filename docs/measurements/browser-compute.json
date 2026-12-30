@@ -1,0 +1,20 @@
+{
+  "width": 1152,
+  "height": 1024,
+  "cpuMs": 118.30000001192093,
+  "adapter": [
+    "google",
+    "swiftshader",
+    "",
+    true
+  ],
+  "backend": "Three crossings • WebGPU",
+  "failedDeviceFallback": "Three crossings • CPU",
+  "gpuMs": 947.4000000059605,
+  "meanAbsolute": 0.00011413192169228884,
+  "maxAbsolute": 0.00390625,
+  "entriesOutsideTolerance": 0,
+  "regularEntries": 2345472,
+  "criticalEntries": 13824,
+  "criticalMAE": 0
+}

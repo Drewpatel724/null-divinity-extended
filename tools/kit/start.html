@@ -1,0 +1,97 @@
+<a class="skip" href="#chapters">Skip to the chapter selector</a>
+<header>
+  <div class="top frame">
+    <a href="#home" aria-label="NULL//DIVINITY home">@MARK@</a>
+    <nav aria-label="Main">
+      <a href="#chapters">Chapters</a>
+      <a href="Flight-Guide.html">Flight guide</a>
+      <a class="campaign" href="@GAME@">Full campaign @UPRIGHT@</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home" aria-labelledby="title">
+    <figure><img alt="A child aboard Aster waves to the pilot." src="Stills/01-An-Answer.png" width="1920" height="1080" fetchpriority="high"></figure>
+    <div class="intro frame">
+      <div class="eyebrow">Chapters 16–20</div>
+      <h1 id="title">The Second<br> Hand</h1>
+      <p class="plot">You stopped time in the harbour.<br>One child kept waving.</p>
+      <div class="actions">
+        <a class="action" href="@GAME@?chapter=16">Play chapter 16 @ARROW@</a>
+        <a href="Reveal-720p60.mp4" class="watch" data-watch>
+          <span class="filmIcon" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 1.5 15 8 4 14.5Z"/></svg></span>
+          <span>Watch reveal<small>01:29.5 / 60 FPS</small></span>
+        </a>
+      </div>
+      <div class="hint"><span><kbd>F</kbd> Stop time</span><span><kbd>E</kbd> Wave back</span><span><kbd>G</kbd> Follow</span></div>
+    </div>
+    <div class="captionRow frame">
+      <a class="text-link" href="#chapters">Choose a chapter <span class="arrow-down">@ARROW@</span></a>
+      <button class="photo" type="button" data-view="0"><small>01 / 10</small><span class="rule"></span><span class="label">View stills</span>@EXPAND@</button>
+    </div>
+  </section>
+  <div class="frame">
+    <section id="chapters" aria-labelledby="choose">
+      <div class="section-heading">
+        <h2 id="choose">Five new chapters</h2>
+        <p>Each preview starts with all 2,048 families safe and the paper bird returned. Your campaign save stays untouched.</p>
+      </div>
+      <div class="chapters">@CARDS@</div>
+    </section>
+    <section class="flight" aria-labelledby="first">
+      <div>
+        <div class="eyebrow">The full campaign</div>
+        <h2 id="first">Before the harbour</h2>
+        <p>You wake up falling through a broken sky. Your watch reads 7,429. By the time you reach the last universe, the same digits will count the families you can still save.</p>
+        <a class="text-link" href="@GAME@">Play from the beginning @UPRIGHT@</a>
+      </div>
+      <div>
+        <details><summary>How do I start?</summary>
+          <p>Open a chapter, then click, tap or press Enter at the title. The full campaign starts at Chapter 1. Press <kbd>Y</kbd> at the title to jump to the selected preview. The in-game guide opens with <kbd>P</kbd>.</p>
+          <a class="text-link" href="Flight-Guide.html">Read the flight guide @ARROW@</a>
+        </details>
+        <details><summary>What do I need to play?</summary>
+          <p>Use a current browser with WebGL 2 and hardware acceleration. Extract the whole player kit before opening it. You can also open the game HTML on its own. No network or account is required.</p>
+          <p>Flight includes flashing light, quick turns and sudden changes in scale. Open the guide for Reduced motion and graphics settings. A keyboard and mouse, a standard gamepad or touch controls all work.</p>
+        </details>
+        <details><summary>Where is my progress saved?</summary>
+          <p>The browser records campaign chapter entrances on the device. Choose Continue when you return. Use the same browser profile and address. Local files may have restricted storage. A downloaded copy cannot see the public game's save.</p>
+          <p>Press <kbd>P</kbd> and choose End preview to leave a sample flight. When you launch one during a campaign, Return to flight brings back the paused game in that tab.</p>
+        </details>
+      </div>
+    </section>
+    <footer class="foot">
+      <small>NULL//DIVINITY &nbsp; · &nbsp; The Second Hand &nbsp; / &nbsp; 2.0</small>
+      <nav aria-label="Resources"><a href="Flight-Guide.html">Flight guide</a><a href="Reveal-720p60.mp4" data-watch>Gameplay reveal</a><a href="Notices.txt">Credits &amp; licences</a></nav>
+    </footer>
+  </div>
+</main>
+<dialog id="film" aria-labelledby="filmTitle">
+  <div class="viewerTop">
+    <div><strong id="filmTitle">The Second Hand</strong><span class="label">Gameplay reveal</span></div>
+    <div><button id="cc" class="captionSwitch" aria-label="English descriptive captions" aria-pressed="false" title="English captions">CC</button><button class="square" aria-label="Close player" data-close>@CLOSE@</button></div>
+  </div>
+  <div class="screen">
+    <video id="reveal" controls playsinline preload="none" poster="Stills/01-An-Answer.png" src="Reveal-720p60.mp4" aria-label="Gameplay reveal of The Second Hand">Open Reveal-720p60.mp4 with a local player.</video>
+  </div>
+  <p id="videoError" hidden>This browser cannot play the local H.264 film. Open the MP4 directly in a video player.</p>
+  <div class="chapterTrack" role="group" aria-label="Jump to chapter in reveal">@TRACK@</div>
+  <div class="viewerBottom">
+    <small>24 shots &nbsp; · &nbsp; 5,370 in-game frames</small>
+    <div><a class="text-link" href="@BASE@.en.vtt" download>English captions @DOWN@</a><a class="text-link" href="Reveal-720p60.mp4" download>720p60 film @DOWN@</a></div>
+  </div>
+</dialog>
+<dialog id="gallery" aria-labelledby="shotTitle">
+  <div class="viewerTop">
+    <div aria-live="polite"><span id="position" class="label"></span><strong id="shotTitle"></strong></div>
+    <button class="square" aria-label="Close gallery" data-close>@CLOSE@</button>
+  </div>
+  <div class="screen"><img id="picture" width="1920" height="1080" alt=""></div>
+  <div class="viewerBottom">
+    <p id="caption"></p>
+    <div><a href="@GAME@" class="text-link" id="stillLink">Preview</a><a class="text-link" id="original" href="Stills/01-An-Answer.png" download>Full PNG @DOWN@</a></div>
+    <div class="moves"><button id="previous" class="square" aria-label="Previous still">@ARROW@</button><button id="next" class="square" aria-label="Next still">@ARROW@</button></div>
+  </div>
+</dialog>
+<script id="stills" type="application/json">@STILLS@</script>
+<script id="captions" type="application/json">@CAPTIONS@</script>

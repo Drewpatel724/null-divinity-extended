@@ -1,0 +1,112 @@
+[
+  {
+    "file": "01-An-Answer.png",
+    "caption": "An Answer",
+    "description": "Aster’s child lifts a hand while the harbour is frozen.",
+    "chapter": 16,
+    "take": 1,
+    "chapterFrame": 245,
+    "frame": 169,
+    "sha256": "23e115d08ca63ea4263a39ec1181ee13f38475f7e4acaac742975a47bc43b284",
+    "size": 4117291
+  },
+  {
+    "file": "02-Borrowed-Seconds.png",
+    "caption": "Borrowed Seconds",
+    "description": "The wheel turns inside its motionless housing.",
+    "chapter": 16,
+    "take": 2,
+    "chapterFrame": 628,
+    "frame": 394,
+    "sha256": "37c1918cddb462157e4588cad2e85c772c99903bdc4dfbcd312e5d28ff2048ec",
+    "size": 4128448
+  },
+  {
+    "file": "03-The-City-Below.png",
+    "caption": "The City Below",
+    "description": "A glass kite crosses the inhabited vaults beneath the sea.",
+    "chapter": 17,
+    "take": 6,
+    "chapterFrame": 3053,
+    "frame": 1150,
+    "sha256": "f571f9f2043215d502a8788754801023294afe8fe779600a4b068248374729f6",
+    "size": 4024221
+  },
+  {
+    "file": "04-A-River-in-the-Hand.png",
+    "caption": "A River in the Hand",
+    "description": "The grip bends a falling stream toward the eastern basin.",
+    "chapter": 17,
+    "take": 9,
+    "chapterFrame": 5380,
+    "frame": 1680,
+    "sha256": "b810620e15e9d7cc43e2e3829a51ec67903b96a69b0362ddb6fba0957b02410a",
+    "size": 3969389
+  },
+  {
+    "file": "05-A-Previous-Life.png",
+    "caption": "A Previous Life",
+    "description": "Through a watch case, a dead universe becomes the sky.",
+    "chapter": 18,
+    "take": 11,
+    "chapterFrame": 1284,
+    "frame": 2196,
+    "sha256": "05b7e4b362cb34ed1485eded0d8ffe624781629c09afedc6650b5fd236b283f9",
+    "size": 4287153
+  },
+  {
+    "file": "06-The-Seal.png",
+    "caption": "The Seal",
+    "description": "Eight hands struggle to hold the breach closed.",
+    "chapter": 18,
+    "take": 15,
+    "chapterFrame": 6878,
+    "frame": 3117,
+    "sha256": "cbb0a6328705334b15144e375fc60e9d49ea4e2cb87890d11028f497a18540c0",
+    "size": 4044485
+  },
+  {
+    "file": "07-The-Feeding-Ground.png",
+    "caption": "The Feeding Ground",
+    "description": "The Eater spreads its fins across the star system.",
+    "chapter": 19,
+    "take": 16,
+    "chapterFrame": 161,
+    "frame": 3232,
+    "sha256": "a82a18340a4e6a0ce289c7b3dbdb8ce72af3d0f03687dab50eacf9d10d4efa71",
+    "size": 3959526
+  },
+  {
+    "file": "08-The-Brood.png",
+    "caption": "The Brood",
+    "description": "A clutch opens beneath the armour of the Eater.",
+    "chapter": 19,
+    "take": 19,
+    "chapterFrame": 2714,
+    "frame": 4063,
+    "sha256": "3b13a4cedc949222789c8d93e10e47b9de3bdcbb5992031fbb8276ef7962dea8",
+    "size": 4405794
+  },
+  {
+    "file": "09-The-Returning-Bird.png",
+    "caption": "The Returning Bird",
+    "description": "The launch brings a paper bird to the pier.",
+    "chapter": 20,
+    "take": 22,
+    "chapterFrame": 1050,
+    "frame": 4675,
+    "sha256": "7f0b3d144b2c2aa96eec96b48ea1620303de2507f94f14b41419e932394a754f",
+    "size": 3946335
+  },
+  {
+    "file": "10-First-Light.png",
+    "caption": "First Light",
+    "description": "The sun passes the horizon in a world the pilot can no longer stop.",
+    "chapter": 20,
+    "take": 24,
+    "chapterFrame": 2923,
+    "frame": 5313,
+    "sha256": "fb5e6f2a470b68396dc0e841a16d84503a12fd02f97aa1dde5b300667ea74393",
+    "size": 3357195
+  }
+]

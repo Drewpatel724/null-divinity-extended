@@ -1,0 +1,31 @@
+attribute vec4 address;
+attribute vec3 ink;
+uniform float uTime;
+uniform vec4 uAtlasSeed,uState;
+varying vec3 light;
+void main(){
+  float count=address.w;
+  float arc=address.x+uAtlasSeed.w+uTime*(.012+.011*ink.r);
+  float level=address.y;
+  float f=uState.z;
+  float n=ink.g*6.28;
+  float phase=sin(uTime*.14+n);
+  float curl=level*(1.-f*.73);
+  float radius=curl+2.14*phase;
+  float x=cos(arc)*radius;
+  float y=sin(arc)*radius;
+  float h=address.z+26.*phase;
+  float z=mix(h,-300.+.31*h,f);
+  float scale=mix(1.,.42,f)*(1.3+ink.b*2.9);
+  vec3 d=position*scale;
+  mat2 rot=mat2(cos(arc+1.57),sin(arc+1.57),-sin(arc+1.57),cos(arc+1.57));
+  d.xy=rot*d.xy;
+  vec3 w=vec3(x,y,z)+d;
+  vec4 p=viewMatrix*vec4(w,1.);
+  float glow=ink.g>.81?.94:.24;
+  float front=1.-smoothstep(.02,.42,abs(ink.b-f));
+  light=mix(vec3(.12,.23,.34),vec3(.96,.39,.087),ink.r);
+  light*=glow*(.34+.66*abs(sin(arc+ink.r*4.)));
+  light+=vec3(1.71,.84,.19)*front*.44*f;
+  gl_Position=projectionMatrix*p;
+}

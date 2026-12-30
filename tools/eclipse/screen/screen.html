@@ -1,0 +1,183 @@
+<a class="skip" href="#viewer">Skip to film</a>
+<header class="frame top">
+  <div class="brand">
+    <a href="START-HERE.html" aria-label="NULL DIVINITY, start here">@MARK@</a>
+    <h1>Screening room</h1>
+  </div>
+  <nav aria-label="Edition">
+    <a class="home" href="START-HERE.html">Start here</a>
+    <a class="campaign" href="NULL-DIVINITY-Penumbra.html?preview=penumbra" target="_blank" rel="noopener">Play Penumbra @UPRIGHT@</a>
+  </nav>
+</header>
+<main class="frame">
+  <div class="lineup">
+    <div id="films" role="group" aria-label="Choose a film">
+      <button type="button" data-film="reveal" aria-pressed="true">Penumbra <small>01:30</small></button>
+      <button type="button" data-film="cuts" aria-pressed="false">All chapters <small>03:12</small></button>
+      <button type="button" data-film="alcyone" aria-pressed="false">Alcyone <small>03:05</small></button>
+    </div>
+    <div class="format">
+      <span class="label" id="format"></span>
+      <select id="copy" aria-label="Choose film resolution"></select>
+      <a id="toIndex" class="narrow" href="#index">Shots ↓</a>
+    </div>
+  </div>
+  <div class="stage">
+    <section aria-label="Player" id="viewer" tabindex="-1">
+      <p class="sr-only" id="playerHint">Native playback controls are available. Choose CC for descriptive English captions or open the English transcript below.</p>
+      <figure id="picture"></figure>
+      <noscript>
+        <p>Enable JavaScript for the shot list, captions and clocks. You can also open the films directly.</p>
+        <p><a href="Penumbra-1080p60.mp4">Penumbra</a> · <a href="Penumbra-4K60.mp4">Penumbra in 4K</a> ·
+          <a href="All-Chapters.mp4">All chapters</a> · <a href="Alcyone.mp4">Alcyone</a></p>
+      </noscript>
+      <div id="failure" hidden>
+        <p role="alert" id="error"></p>
+        <div><button id="retry">Try again</button><button id="alternate"></button><a id="direct" target="_blank" rel="noopener">Open MP4 @UPRIGHT@</a></div>
+      </div>
+      <div class="transport" role="group" aria-label="Playback and frame controls">
+        <div class="steps">
+          <button id="back" aria-label="Back one frame" title="Back one frame (left arrow)" aria-keyshortcuts="ArrowLeft">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg>
+          </button>
+          <button id="toggle" aria-label="Play" title="Play or pause (K)" aria-keyshortcuts="k">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4v16l14-8Z"/></svg>
+          </button>
+          <button id="forward" aria-label="Forward one frame" title="Forward one frame (right arrow)" aria-keyshortcuts="ArrowRight">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg>
+          </button>
+        </div>
+        <span id="counter" title="Minutes, seconds and frames">00:00:00</span>
+        <div class="timeline">
+          <div class="bar" aria-hidden="true"><div id="progress"></div><div id="ticks"></div><i id="playhead"></i></div>
+          <input type="range" id="scrub" step="1" min="0" value="0" aria-label="Film frame">
+        </div>
+        <div class="modes">
+          <button id="cc" aria-label="English descriptive captions" aria-pressed="false" aria-keyshortcuts="c" title="English descriptive captions (C)"><span>CC</span></button>
+          <select id="rate" aria-label="Playback speed" title="Playback speed">
+            <option value="0.25">¼×</option><option value="0.5">½×</option><option value="0.75">¾×</option>
+            <option value="1" selected>1×</option><option value="1.25">1¼×</option><option value="1.5">1½×</option>
+            <option value="1.75">1¾×</option><option value="2">2×</option>
+          </select>
+        </div>
+      </div>
+      <section id="meters" aria-label="Live flight readings">
+        <div>
+          <h3>World time</h3>
+          <p><span id="world"></span><i>s</i></p>
+          <small id="mode"></small>
+        </div>
+        <div class="local">
+          <h3 id="clockName"></h3>
+          <p><span id="clock"></span><i>s</i></p>
+          <small id="clockState"></small>
+        </div>
+        <div id="secondImage" hidden>
+          <h3>Gold mirror</h3>
+          <p><span id="gold"></span><i>s</i></p>
+          <small id="goldState"></small>
+        </div>
+        <div class="speed">
+          <h3>Suit speed</h3>
+          <p><span id="speed"></span><i>u/s</i></p>
+          <small id="age"></small>
+        </div>
+        <div class="held">
+          <h3>Held controls</h3>
+          <p id="keys"></p>
+        </div>
+      </section>
+      <section id="story" aria-label="Current selection">
+        <div class="credit">
+          <div class="eyebrow" id="chapter"></div>
+          <a id="visit" class="text-link" href="NULL-DIVINITY-Penumbra.html" target="_blank" rel="noopener"><span>Play campaign</span> @UPRIGHT@</a>
+        </div>
+        <h2 id="title"></h2>
+        <p id="note"></p>
+      </section>
+    </section>
+    <aside id="index" aria-labelledby="indexTitle">
+      <div class="index-head">
+        <h2 id="indexTitle">Shot list</h2>
+        <span id="ordinal" class="count"></span>
+        <div class="steps">
+          <button id="prev" aria-label="Previous shot" title="Previous shot ([)" aria-keyshortcuts="[">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          </button>
+          <button id="next" aria-label="Next shot" title="Next shot (])" aria-keyshortcuts="]">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <select id="jump" aria-label="Jump to a film chapter"></select>
+      <nav id="list" aria-label="Film index"></nav>
+      <a class="narrow" href="#viewer">Back to player ↑</a>
+    </aside>
+  </div>
+  <section class="compare" aria-labelledby="match-title">
+    <div>
+      <h2 id="match-title">The same moment</h2>
+      <p>Pause on this frame in another film.</p>
+    </div>
+    <div id="matches">
+      <button data-target="reveal">Penumbra <small></small></button>
+      <button data-target="cuts">All chapters <small></small></button>
+      <button data-target="alcyone">Alcyone <small></small></button>
+    </div>
+  </section>
+  <section class="extra" aria-label="Viewing guide">
+    <details id="transcript">
+      <summary>English transcript</summary>
+      <div class="intro">
+        <p>Select a line to pause at that moment. CC also works in the player.</p>
+        <a id="captions" class="text-link" download>Save captions @DOWN@</a>
+      </div>
+      <div id="lines"></div>
+    </details>
+    <details id="guide">
+      <summary>Reading the clocks</summary>
+      <div class="explain">
+        <section>
+          <h3>About the films</h3>
+          <p>Each film follows a scripted pilot using the game’s controls. You see the view from the suit with the flight display hidden. A cut can skip time or change chapters.</p>
+          <p>Penumbra is a 90-second trailer. All Chapters visits all 20 chapters and the optional rescue. Alcyone follows the rescue and The Last Orbit in one continuous flight.</p>
+        </section>
+        <section>
+          <h3>Local time</h3>
+          <p>The world clock follows the simulation. Aster can move while the harbour stands still. Lending time lets another object run on its own clock.</p>
+          <p>During the dive, the seed clock measures time on the seed and then on the escaping fragment. When no local clock is tracked, the second display counts seconds in the current shot.</p>
+          <p>In The Last Orbit, the mirror clocks show where each image is in the same three-second recording. A dash means the light is still in flight. Each clock takes another 0.6 seconds to reset before the next loop.</p>
+        </section>
+        <section>
+          <h3>Reading a frame</h3>
+          <p>The counter shows minutes, seconds and frames at 60 frames per second. Each frame carries one set of readings. Browser support for exact video seeking varies.</p>
+          <p>Suit speed is the magnitude of the pilot’s velocity in game units per second. Held controls include sustained actions. A brief tap or a turn can change the flight without appearing here.</p>
+        </section>
+        <section>
+          <h3>Finding a moment</h3>
+          <p>Choose a chapter or a still to jump to its first frame. The comparison links match the exact source frame. A dash means that film omits the moment.</p>
+          <p>Chapters 16–20 and Penumbra open as playable previews. Earlier chapters link to the campaign. The game opens in a new tab.</p>
+        </section>
+      </div>
+    </details>
+    <details>
+      <summary>Keyboard controls</summary>
+      <dl class="keys">
+        <div><dt>Play or pause</dt><dd><kbd>K</kbd></dd></div>
+        <div><dt>Pause and step</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Change shot or section</dt><dd><kbd>[</kbd> <kbd>]</kbd></dd></div>
+        <div><dt>English captions</dt><dd><kbd>C</kbd></dd></div>
+      </dl>
+      <p>When the video or a menu has focus, its own keyboard shortcuts apply. Use Tab to move to the player buttons.</p>
+    </details>
+  </section>
+</main>
+<footer class="frame foot">
+  <small>NULL // DIVINITY &nbsp; · &nbsp; Penumbra</small>
+  <nav aria-label="Files">
+    <a id="mp4" target="_blank" rel="noopener">Open MP4 @UPRIGHT@</a>
+    <a id="chapterFile" download>Chapter markers @DOWN@</a>
+    <a href="START-HERE.html">Start here</a>
+  </nav>
+</footer>
+<script type="application/json" id="data">@DATA@</script>

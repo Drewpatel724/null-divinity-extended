@@ -1,0 +1,170 @@
+<a class="skip" href="#play">Skip to launch</a>
+<header class="frame top" id="top">
+  <div class="brand">@MARK@<span class="label">Offline edition</span></div>
+  <nav aria-label="Edition navigation">
+    <a href="#flights">Flights</a>
+    <!-- changes --><a class="changes" href="Changes.html">Changes</a><!-- /changes -->
+    <a href="#guide">Guide</a>
+    <a href="#films">Films</a>
+    <a href="#files">Files</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="frame">
+      <div class="intro">
+        <div class="eyebrow">First-person flight <span>20 chapters</span></div>
+        <h1 id="title">Penumbra</h1>
+        <p>The harbour is frozen in time. A child aboard Aster raises a hand. You can wave back.</p>
+        <div class="launch">
+          <a class="action" id="play" href="@PLAYER@" target="_blank" rel="noopener" aria-describedby="newtab">Play campaign @UPRIGHT@</a>
+          <a class="trailer" href="Penumbra-1080p60.mp4">
+            <svg aria-hidden="true" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14"/><path d="M12 9.5 21 15l-9 5.5Z"/></svg>
+            Watch trailer <span>01:30</span>
+          </a>
+        </div>
+        <div class="requirements">WebGL 2 required. Press Enter or tap at the title screen.</div>
+        <span class="sr-only" id="newtab">Opens the game in a new tab.</span>
+      </div>
+      <figure>
+        <img id="lead" src="@LEAD@" alt="@ALT@" width="1920" height="1080" fetchpriority="high">
+        <figcaption>
+          <a id="browse" href="Stills/01.jpg">@EXPAND@ View stills <span>10</span></a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="frame">
+    <section id="flights" aria-labelledby="rescue">
+      <svg class="hole" aria-hidden="true" viewBox="0 0 140 108" fill="none" stroke="currentColor">
+        <g transform="rotate(-17 70 54)">
+          <circle cx="70" cy="54" r="31" stroke-opacity=".32"/>
+          <circle cx="70" cy="54" r="24" stroke-opacity=".55"/>
+          <path d="M4 54q29-1 44-8c6-4 8-13 22-13s16 9 22 13q15 7 44 8M13 55q41 1 48 7c6 5 12 6 18 0q9-6 48-7" stroke-width="1.6"/>
+          <path d="M25 53q44-9 90 0M45 55q25 6 50 0M8 57q34 2 43 9a24 24 0 0 0 38 0q9-7 43-9" stroke-opacity=".64"/>
+          <ellipse cx="70" cy="54" rx="65" ry="13" stroke-dasharray="2 4" stroke-opacity=".46"/>
+          <circle cx="103" cy="43" r="2.6" fill="currentColor"/>
+          <path d="M70 13v6m0 70v6" stroke-opacity=".64"/>
+        </g>
+      </svg>
+      <div class="special">
+        <div class="label">Special flight</div>
+        <h2 id="rescue">Rescue Alcyone</h2>
+      </div>
+      <p>Draw energy from a spinning black hole to launch a lifeboat. Once it’s clear, press&nbsp;<kbd>E</kbd> or tap&nbsp;<span role="img" aria-label="the diamond">◇</span> to send three seconds of your flight into <em>The Last Orbit</em>.</p>
+      <a class="action" id="optional" href="@PLAYER@?preview=penumbra" target="_blank" rel="noopener" aria-describedby="newtab">Fly Penumbra @UPRIGHT@</a>
+    </section>
+
+    <!-- changes -->
+    <section class="revisions" aria-label="In the revised edition">
+      <a href="Changes.html" id="compare">
+        <div class="pair">
+          <img src="@AFTER@" width="540" height="304" alt="">
+          <img src="@BEFORE@" width="540" height="304" alt="">
+        </div>
+        <div>
+          <span class="label">Interactive comparison</span>
+          <h2>Before and after @ARROW@</h2>
+          <p>Slide between matching frames. Listen for the winch in your left glove.</p>
+        </div>
+      </a>
+      <!-- sweep -->
+      <a href="Light-Age.mp4" id="lightAge">
+        <div class="clip">
+          <img src="@AGE@" width="540" height="304" alt="">
+          <svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path d="M13 10l9 6-9 6Z"/></svg>
+        </div>
+        <div>
+          <span class="label">In flight &nbsp;/&nbsp; MP4</span>
+          <h2>Light age @UPRIGHT@</h2>
+          <p>At the start of Penumbra, press <kbd>E</kbd> or tap <span role="img" aria-label="the diamond">◇</span> to see how long the light took to reach you.</p>
+        </div>
+      </a>
+      <!-- /sweep -->
+    </section>
+    <!-- /changes -->
+
+    <div class="training">
+      <section aria-labelledby="preview">
+        <h2 id="preview">Chapter previews</h2>
+        <p>At the title screen, <kbd>Y</kbd> starts the selected preview and <kbd>U</kbd> opens Penumbra. Previews leave your campaign save intact.</p>
+        <ol start="16" role="list">@PREVIEWS@</ol>
+      </section>
+      <section id="guide" aria-labelledby="controls">
+        <h2 id="controls">Flight guide</h2>
+        <p>Hold <kbd>G</kbd> to follow the objective. On a touchscreen, use the stick to fly and drag to look. Pause for more controls and reduced motion.</p>
+        <dl>
+          <div><dt><kbd>WASD</kbd></dt><dd>Fly</dd></div>
+          <div><dt><kbd>Mouse</kbd></dt><dd>Look</dd></div>
+          <div><dt><kbd>Space</kbd><kbd>C</kbd></dt><dd>Rise / descend</dd></div>
+          <div><dt><kbd>Shift</kbd></dt><dd>Boost</dd></div>
+          <div><dt><kbd>Z</kbd><kbd>X</kbd></dt><dd>Fire / grip</dd></div>
+          <div><dt><kbd>I</kbd></dt><dd>Hold to read watch</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd>Stop / resume time</dd></div>
+          <div><dt><kbd>R</kbd><kbd>T</kbd></dt><dd>Reverse / speed up</dd></div>
+          <div><dt><kbd>E</kbd></dt><dd>Absorb / lend time</dd></div>
+          <div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Choose era</dd></div>
+          <div><dt><kbd>P</kbd><kbd>H</kbd></dt><dd>Pause / settings</dd></div>
+          <div><dt><kbd>M</kbd></dt><dd>Mute</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <section id="films" aria-label="Films and interactive guides">
+      <div class="collection">
+        <a href="Screening-Room.html">
+          <span class="label">Film player</span>
+          <h2>Screening room @ARROW@</h2>
+          <p>Jump to a shot. Follow the pilot’s controls, clocks and captions.</p>
+        </a>
+        <a href="Logbook.html">
+          <span class="label">Flight map</span>
+          <h2>Logbook @ARROW@</h2>
+          <p>Turn a 3D map and trace the route through all 20 chapters.</p>
+        </a>
+        <a href="Observatory.html">
+          <span class="label">Light experiment</span>
+          <h2>Observatory @ARROW@</h2>
+          <p>Trace your own light around the spinning black hole.</p>
+        </a>
+      </div>
+      <nav aria-label="Open a film directly" class="links">
+        <h3 class="label">Films <span>/ MP4</span></h3>
+        <a href="Penumbra-1080p60.mp4">Trailer 1080p @UPRIGHT@</a>
+        <a href="Penumbra-4K60.mp4">Trailer 4K @UPRIGHT@</a>
+        <a href="All-Chapters.mp4">All chapters @UPRIGHT@</a>
+        <a href="Alcyone.mp4">Alcyone @UPRIGHT@</a>
+        @PASSAGE@
+        <!-- changes --><!-- sweep --><a href="Light-Age.mp4">Light age @UPRIGHT@</a><!-- /sweep --><!-- /changes -->
+      </nav>
+      <!-- changes --><p class="filmNote">The trailer, All chapters and Alcyone show the earlier edition.<!-- sweep --> Light age shows the revised game.<!-- /sweep --></p><!-- /changes -->
+    </section>
+    <noscript><details><summary>Full-size stills</summary><ol>@ORIGINALS@</ol></details></noscript>
+    <footer id="files">
+      <nav aria-label="Edition files" class="links">
+        <h3 class="label">Files</h3>
+        <a href="NULL-DIVINITY-Source.zip" download>Source code <span>ZIP</span> @DOWN@</a>
+        <a href="NULL-DIVINITY-Web.zip" download>Web build <span>ZIP</span> @DOWN@</a>
+        <a href="Original/">Original @UPRIGHT@</a>
+        <a href="Verification/">Verification @UPRIGHT@</a>
+      </nav>
+    </footer>
+  </div>
+</main>
+
+<dialog id="viewer" aria-labelledby="caption" aria-describedby="viewTips">
+  <p id="viewTips" class="sr-only">Use the left and right arrow keys or swipe to browse the stills. Press Escape to close.</p>
+  <div class="bar">
+    <div id="counter" class="label"></div>
+    <a id="full">Full size @UPRIGHT@</a>
+    <button id="close" type="button" aria-label="Close stills" autofocus>@CLOSE@</button>
+  </div>
+  <img id="photo" alt="">
+  <div class="bar">
+    <h2 id="caption" aria-live="polite" aria-atomic="true"></h2>
+    <button id="prev" type="button" aria-label="Previous still" aria-keyshortcuts="ArrowLeft">@ARROW@</button>
+    <button id="next" type="button" aria-label="Next still" aria-keyshortcuts="ArrowRight">@ARROW@</button>
+  </div>
+</dialog>
+<script id="stills" type="application/json">@PHOTOS@</script>

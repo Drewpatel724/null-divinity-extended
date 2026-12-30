@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Flight records · NULL//DIVINITY — EXTENDED</title>
+<style>
+*{box-sizing:border-box}
+:root{--ice:#8bf1ed;--text:#eef7fa;--dim:#a2b3c3;--rule:#283746;--gold:#ffc98d;--mono:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace}
+html{color:var(--text);background:#080f18;font:16px/1.5 system-ui,sans-serif}
+body{margin:0;background:radial-gradient(ellipse 65% 500px at 27% 0,#112a39 0,transparent 85%)}
+main{width:min(1216px,94vw);margin:auto;padding:0 0 3rem}
+h1,h2,p,figure,dl,dd{margin:0}
+h1{font-size:clamp(1.8rem,4vw,3.25rem);line-height:1.16;letter-spacing:-.05em;font-weight:560}
+h2{font-size:clamp(1.16rem,2.4vw,1.75rem);line-height:1.25;letter-spacing:-.02em;font-weight:560}
+p,summary{color:var(--dim)}
+small,dt,.code{font:normal .74rem/1.4 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--dim)}
+header,.heading,nav,.links,.sub,.transport{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{border-bottom:1px solid var(--rule);padding:1.2rem 0}
+header strong{font:600 .89rem var(--mono);letter-spacing:.08em}
+header span,.on,.code{color:var(--ice)}
+a{color:var(--ice);text-decoration-color:#396969;text-underline-offset:.28em}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.heading{padding:1.65rem 0 1.4rem;align-items:flex-end}
+.heading p{text-align:right}
+#totals{font:normal .86rem/1.7 var(--mono)}
+nav{gap:.48rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+button,select{font:inherit;color:inherit;background:#0d1926;cursor:pointer;border:1px solid var(--rule);border-radius:.28rem;min-height:44px;padding:.62rem .8rem}
+button:hover,select:hover{border-color:#86b6c2}
+button[aria-pressed=true]{color:var(--ice);background:#102d39;border-color:var(--ice)}
+button:disabled{opacity:.36;cursor:default}
+nav button{text-align:left;font-weight:550}
+nav small{display:block;margin-top:.14rem}
+section{margin-top:1.3rem}
+.focus{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(315px,1fr);gap:clamp(1rem,2.2vw,2rem)}
+figure>a{display:block;position:relative;border:1px solid var(--rule)}
+figure img,.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#020507}
+figure>a::after{content:'↗';position:absolute;top:10px;right:10px;padding:.05rem .47rem;border-radius:.18rem;color:white;background:#030a14b0}
+.transport{margin-top:.75rem;gap:.8rem}
+.transport button{font-size:1.2rem;line-height:1.15;min-width:44px}
+input{width:100%;min-width:0;accent-color:var(--ice);cursor:pointer}
+.index{font:.78rem var(--mono);white-space:nowrap;color:var(--dim)}
+aside{display:flex;flex-direction:column;min-width:0;padding-block:.25rem}
+aside h2{margin:.8rem 0 .35rem}
+#task{color:var(--text);min-height:2.6rem}
+#scene{color:var(--gold)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem .6rem;margin:1rem 0;padding:1.1rem 0;border-block:1px solid var(--rule)}
+dd{font:normal 1.28rem/1.3 var(--mono);margin-top:.18rem}
+#note{font-size:.95rem}
+.links{justify-content:flex-start;gap:1.3rem;flex-wrap:wrap;margin-top:auto;padding-top:1.2rem;font-size:.92rem}
+.sub{margin-bottom:.85rem}
+select{max-width:60%;text-overflow:ellipsis}
+#strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:.75rem}
+.photo{padding:0;overflow:hidden;text-align:left}
+.photo small{display:block;font-size:.7rem;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.55rem .65rem}
+.photo[aria-pressed=true] small{color:var(--ice)}
+details{margin:1.2rem 0;border-block:1px solid var(--rule);padding:.85rem 0;font-size:.88rem}
+details p{margin:.75rem 0;max-width:92ch}
+summary{cursor:pointer;color:var(--text)}
+footer{margin-top:1.7rem}
+@media(max-width:850px){
+  .focus{grid-template-columns:1fr}
+  .heading{align-items:flex-start;flex-direction:column;gap:.65rem}
+  .heading p{text-align:left}
+  nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+  nav button{font-size:.92rem;padding:.5rem}
+  #task{min-height:0}
+  .links{padding-top:.8rem}
+}
+@media(max-width:570px){
+  body{font-size:15px}
+  main{width:92vw}
+  header{padding:.9rem 0;gap:.6rem}
+  header strong{font-size:.74rem;letter-spacing:.02em}
+  header small{font-size:.66rem;text-align:right}
+  nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:.34rem}
+  nav button{font-size:.86rem;padding:.45rem}
+  nav small{font-size:.62rem;letter-spacing:.03em}
+  .heading{padding:1.05rem 0}
+  #totals{font-size:.78rem}
+  .transport{gap:.45rem}
+  #strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+  dt{font-size:.67rem}
+  .links{gap:1rem}
+  select{font-size:.86rem;max-width:54%}
+}
+</style>
+<main>
+  <header><strong>NULL<span>//</span>DIVINITY — EXTENDED</strong><small>Release QA</small></header>
+  <div class="heading">
+    <h1>Flight records</h1>
+    <p id="totals"></p>
+  </div>
+  <nav id="flights" aria-label="Select a test flight"></nav>
+  <section class="focus" aria-label="Selected sample">
+    <figure>
+      <a href="#" id="full" target="_blank" rel="noopener" title="Open the original canvas sample"><img id="hero" alt=""></a>
+      <div class="transport">
+        <button id="prev" aria-label="Previous sample">←</button>
+        <input id="scrub" type="range" min="0" value="0" aria-label="Selected sample in this flight">
+        <span id="counter" class="index"></span>
+        <button id="next" aria-label="Next sample">→</button>
+      </div>
+    </figure>
+    <aside>
+      <div class="code" id="scene"></div>
+      <div aria-live="polite"><h2 id="title"></h2><p id="task"></p></div>
+      <small id="instrument"></small>
+      <dl id="stats"></dl>
+      <p id="note"></p>
+      <div class="links">
+        <a id="tape" href="#">Input recording</a>
+        <a id="replay" href="#">Browser log</a>
+        <a href="summary.json">Summary</a>
+      </div>
+    </aside>
+  </section>
+  <details>
+    <summary>How these runs were checked</summary>
+    <p id="device"></p>
+    <p>Each recording came from an automated pilot operating ordinary controls. A fixed test clock replayed those inputs in Chromium. The tests compared the timing of chapter entrances, mission phases, transitions, discoveries, deaths and puzzle steps. The images show selected WebGL frames from the canvas, without the separate HTML interface.</p>
+    <p>All devices are simulated. Audio synthesis was disabled for this replay. Tick rates describe the simulation clock. The gallery cannot establish real-time rendering speed, physical input latency or sound quality.</p>
+    <p>Run <code>tools/expansion-qa/run.ts</code>, <code>replay.mjs</code> and <code>gallery.mjs</code> as described in the source repository.</p>
+  </details>
+  <section aria-label="Flight samples">
+    <div class="sub"><h2>Gameplay samples</h2><select aria-label="Jump to chapter" id="chapters"></select></div>
+    <div id="strip"></div>
+  </section>
+  <footer><small>Fixed-clock replay · Contains ending spoilers</small></footer>
+</main>
+<script type="application/json" id="data"><!-- FLIGHT_DATA --></script>
+<script>
+const el=id=>document.getElementById(id)
+const {flights,totals}=JSON.parse(el('data').textContent)
+const number=n=>n.toLocaleString('en-US')
+const put=(id,value)=>{el(id).textContent=value}
+const badge=(label,value)=>{
+  const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd')
+  dt.textContent=label
+  dd.textContent=number(value)
+  item.append(dt,dd)
+  return item
+}
+let flight,index=0
+const picture=shot=>'frames/'+shot.file
+const text=shot=>{
+  if(shot.label==='finish')return 'Final view'
+  if(shot.label.endsWith('respawn'))return 'Combat respawn'
+  if(shot.label==='stasis-probe')return 'Stasis control after the choice'
+  if(shot.label.includes('watch-'))return {pelagos:'The window signal',shoal:'Return the paper bird',umbra:'The repeater'}[shot.id]
+  if(shot.label.startsWith('exposure-'))return 'Exposure '+shot.label.split('-')[1]+' / 75'
+  return shot.task||(['The Interval','The First Morning'].includes(shot.title)?'Closing passage':'Chapter approach')
+}
+const display=(i,focus=false)=>{
+  const shots=flight.shots
+  if(i<0||i>=shots.length)return
+  const shot=shots[i]
+  el('strip').children[index]?.setAttribute('aria-pressed','false')
+  index=i
+  el('strip').children[i].setAttribute('aria-pressed','true')
+  el('hero').src=el('full').href=picture(shot)
+  el('hero').alt=shot.title+' · '+text(shot)
+  el('prev').disabled=i===0
+  el('next').disabled=i===shots.length-1
+  el('scrub').value=i
+  el('chapters').value=shot.id
+  put('counter',(i+1)+' / '+shots.length)
+  const t=Math.floor((shot.frame+1)/flight.hz)
+  const clock=String(Math.floor(t/60)).padStart(2,'0')+'∶'+String(t%60).padStart(2,'0')
+  put('scene',flight.control+'   ·   '+clock+'   ·   Tick '+number(shot.frame))
+  put('title',shot.title)
+  put('task',text(shot))
+  put('instrument','HP '+Math.round(shot.hp)+'   ·   '+['Past','Present','Future'][shot.age]+
+    '   ·   '+['Reversing','Normal','Stasis','Accelerated'][shot.mode+1])
+  if(focus)el('full').scrollIntoView({block:'nearest'})
+}
+function selectFlight(i){
+  flight=flights[i]
+  const f=flight,b=f.bonus
+  ;[...el('flights').children].forEach((node,key)=>node.setAttribute('aria-pressed',String(i===key)))
+  el('scrub').max=f.shots.length-1
+  el('tape').href=f.recording
+  el('replay').href=f.replay
+  put('note',f.description)
+  put('device',f.device.method+' · Chromium '+f.engine+' · '+f.renderer+' · '+f.viewport.width+' × '+f.viewport.height+' viewport · '+f.hz+' Hz simulation')
+  el('stats').replaceChildren(
+    badge(b?'Pulses':'Chapters',b?1+Number(b.paired):f.chapters),badge('Phases',f.phases),badge('Respawns',f.deaths),
+    badge('Inputs',f.edges),badge(b?'Exposures':'Families',b?f.exposures:f.ending.families),badge('Save writes',f.writes))
+  el('chapters').replaceChildren()
+  const ids=new Set()
+  const cards=f.shots.map((shot,j)=>{
+    if(!ids.has(shot.id)){
+      ids.add(shot.id)
+      el('chapters').add(new Option(shot.title,shot.id))
+    }
+    const card=document.createElement('button'),img=document.createElement('img'),caption=document.createElement('small')
+    card.className='photo'
+    card.title=shot.title+' · '+text(shot)
+    card.setAttribute('aria-label',card.title+' · tick '+shot.frame)
+    img.loading='lazy'
+    img.alt=''
+    img.src=picture(shot)
+    caption.textContent=String(j+1).padStart(2,'0')+'  '+shot.title
+    card.append(img,caption)
+    card.onclick=()=>display(j,true)
+    return card
+  })
+  el('strip').replaceChildren(...cards)
+  display(0)
+}
+put('totals',totals.campaigns+' campaign runs · '+totals.previews+' bonus runs · '+number(totals.samples)+' WebGL samples')
+flights.forEach((r,i)=>{
+  const button=document.createElement('button'),sub=document.createElement('small')
+  button.textContent=r.title
+  sub.textContent=r.control
+  button.append(sub)
+  button.onclick=()=>selectFlight(i)
+  el('flights').append(button)
+})
+el('prev').onclick=()=>display(index-1)
+el('next').onclick=()=>display(index+1)
+el('scrub').oninput=e=>display(+e.target.value)
+el('chapters').onchange=e=>display(flight.shots.findIndex(shot=>shot.id===e.target.value),true)
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('select,input')||e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    display(index+(e.key==='ArrowLeft'?-1:1))
+  }
+})
+selectFlight(0)
+</script>
+</html>

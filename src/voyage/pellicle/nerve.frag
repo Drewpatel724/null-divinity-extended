@@ -1,0 +1,36 @@
+varying vec3 vWorld,vNormal;
+varying vec2 vUv;
+varying float vStrand;
+uniform float travel;
+void main(){
+  vec3 p=vWorld;
+  vec3 v=normalize(uEye-p),n=normalize(vNormal);
+  float fres=pow(max(0.,1.-abs(dot(n,v))),3.);
+  float s=vUv.y;
+  float tie=cone(s-.5,54.);
+  float d=abs(s-.5);
+  float drop=fract(d*17.+uTime*.815);
+  float music=cone(d-travel,64.)*step(.0001,travel)*step(4.5,phase);
+  vec2 field=gas(vUv*vec2(1.,47.)+vec2(.037*uTime,.09*uTime));
+  vec2 strand=gas(vUv*vec2(4.,134.)+field*.11);
+  vec2 hair=gas(vUv*vec2(13.,370.)+strand*.07);
+  float weave=sin(31.416*vUv.x+164.*s+.73*field.x);
+  float transport=cone(drop-.5,13.)*(.46+.79*strand.y);
+  float rough=.31+.27*strand.x+.22*weave+.31*hair.y;
+  float resting=phase>2.5?.71:.036;
+  vec3 pulse=lamp;
+  if(phase>3.5&&phase<4.5)pulse=power<-.1?vec3(1.,.079,.026):power>.1?lamp:mix(tide,vec3(.36,.82,.9),progress*.61);
+  float vein=cone(weave-.77,12.);
+  vec3 c=mix(vec3(.017,.064,.079),vec3(.241,.12,.061),field.x)*rough;
+  c*=.11+glow*.68;
+  vec3 wet=reflect(-v,n);
+  c+=vec3(.26,.71,.92)*pow(sat(dot(wet,normalize(vec3(.39,.74,.38)))),21.)*rough;
+  c+=pulse*(glow*.021+.31*fres*resting+.49*transport*resting)*rough;
+  c+=pulse*glow*(.029+.28*vein+.26*fres);
+  if(vStrand>.5)c+=pulse*(.029+.088*transport+.12*strand.y)*glow;
+  c+=pulse*tie*(.079+.71*transport+.27*vein)*glow;
+  c+=callLight(p)*.53+tide*lampLight(p)*1.12;
+  c+=lamp*music*(1.85+2.17*strand.x);
+  c+=tide*awake*.16*(.42+fres*.83);
+  gl_FragColor=vec4(haze(c,p),1.);
+}

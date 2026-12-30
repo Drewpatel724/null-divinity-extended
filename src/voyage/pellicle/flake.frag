@@ -1,0 +1,32 @@
+varying vec3 vWorld,vNormal;
+varying vec2 vUv;
+void main(){
+  vec3 p=vWorld,v=normalize(uEye-p),n=normalize(vNormal+vec3(.00001,.0,.0));
+  if(dot(n,v)<0.)n=-n;
+  float tube=step(1.,vUv.x);
+  float u=fract(vUv.x),s=vUv.y;
+  vec2 film=vec2((p.x+p.y*.86)*.113,p.z*.023);
+  vec2 fissure=gas(film*vec2(.37,.53));
+  vec2 pit=gas(film*.86+fissure*.22);
+  vec3 plate=texture2D(uAtlas,p.xz*.024+p.y*.013).rgb;
+  float edge=cone(min(u,1.-u),77.);
+  float finish=smoothstep(.21,.83,fissure.x+.17*pit.y);
+  float glint=pow(sat(dot(reflect(-v,n),sun)),17.);
+  float fresnel=sq(1.-sat(dot(n,v)));
+  float peel=cone(s-1.,36.);
+  float vent=cone(s-.08,.17*91.);
+  vec3 f=mix(vec3(.089,.094,.132),vec3(.614,.495,.294),finish);
+  f=mix(f,vec3(.491,.621,.81),smoothstep(.45,.91,pit.x)*.96);
+  f=mix(f,vec3(.107,.097,.081),tube);
+  float cavity=(.29+.61*plate.r)*(.69+.34*pit.y);
+  float key=directSun()*.7+.27;
+  vec3 sky=vec3(.137,.231,.357)*(.27+.71*sat(n.z));
+  vec3 lampLight=copper*(.16+.66*sat(dot(n,sun))*key);
+  vec3 c=f*cavity*(sky+lampLight);
+  c+=copper*(.062+.34*fresnel)*finish*(peel+.67*edge);
+  c+=vec3(.137,.236,.403)*fresnel*(.16+fissure.x*.36);
+  c+=lamp*glint*key*(.26+.39*pit.y);
+  c+=copper*vent*pit.x*.33;
+  c+=mix(copper,tide,pit.y)*tube*peel;
+  gl_FragColor=vec4(haze(c,p),1.);
+}

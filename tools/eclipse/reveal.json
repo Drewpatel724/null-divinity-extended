@@ -1,0 +1,299 @@
+[
+ {
+  "shot": 1,
+  "id": "new-second",
+  "title": "Aster keeps moving",
+  "start": 73,
+  "end": 330,
+  "still": 246,
+  "offset": 0
+ },
+ {
+  "shot": 2,
+  "id": "new-second",
+  "title": "Lend time to the escapement",
+  "start": 688,
+  "end": 862,
+  "still": 840,
+  "offset": 257
+ },
+ {
+  "shot": 3,
+  "id": "old-molt",
+  "title": "Stop the collapse",
+  "start": 185,
+  "end": 280,
+  "still": 235,
+  "offset": 431
+ },
+ {
+  "shot": 4,
+  "id": "old-armada",
+  "title": "Hurl a wreck through the seal",
+  "start": 87,
+  "end": 219,
+  "still": 174,
+  "offset": 526
+ },
+ {
+  "shot": 5,
+  "id": "old-iris",
+  "title": "Race an accelerating lock",
+  "start": 81,
+  "end": 183,
+  "still": 141,
+  "offset": 658
+ },
+ {
+  "shot": 6,
+  "id": "old-fleet",
+  "title": "Split the rescue fleet",
+  "start": 830,
+  "end": 928,
+  "still": 851,
+  "offset": 760
+ },
+ {
+  "shot": 7,
+  "id": "old-fleet",
+  "title": "Reverse a wreck",
+  "start": 1964,
+  "end": 2139,
+  "still": 2120,
+  "offset": 858
+ },
+ {
+  "shot": 8,
+  "id": "old-ione",
+  "title": "Give Ione a new orbit",
+  "start": 2501,
+  "end": 2650,
+  "still": 2624,
+  "offset": 1033
+ },
+ {
+  "shot": 9,
+  "id": "more-orrery",
+  "title": "Absorb a pocket universe",
+  "start": 160,
+  "end": 273,
+  "still": 233,
+  "offset": 1182
+ },
+ {
+  "shot": 10,
+  "id": "new-ocean",
+  "title": "Swim past the glass kite",
+  "start": 1182,
+  "end": 1337,
+  "still": 1279,
+  "offset": 1295
+ },
+ {
+  "shot": 11,
+  "id": "new-ocean",
+  "title": "Fly through the inverted city",
+  "start": 2508,
+  "end": 2656,
+  "still": 2617,
+  "offset": 1450
+ },
+ {
+  "shot": 12,
+  "id": "new-breaker",
+  "title": "Stop a wave and reverse the tide",
+  "start": 3606,
+  "end": 3906,
+  "still": 3813,
+  "offset": 1598
+ },
+ {
+  "shot": 13,
+  "id": "new-ocean",
+  "title": "Pull the breaker past the city",
+  "start": 5197,
+  "end": 5388,
+  "still": 5317,
+  "offset": 1898
+ },
+ {
+  "shot": 14,
+  "id": "new-archive",
+  "title": "Enter the Archive",
+  "start": 417,
+  "end": 553,
+  "still": 450,
+  "offset": 2089
+ },
+ {
+  "shot": 15,
+  "id": "new-archive",
+  "title": "Reach the broken world",
+  "start": 2205,
+  "end": 2351,
+  "still": 2245,
+  "offset": 2225
+ },
+ {
+  "shot": 16,
+  "id": "new-archive",
+  "title": "Seal the breach",
+  "start": 7352,
+  "end": 7487,
+  "still": 7414,
+  "offset": 2371
+ },
+ {
+  "shot": 17,
+  "id": "new-eater",
+  "title": "The star is being eaten",
+  "start": 84,
+  "end": 215,
+  "still": 132,
+  "offset": 2506
+ },
+ {
+  "shot": 18,
+  "id": "new-eater",
+  "title": "Slingshot a shard through the gill",
+  "start": 1069,
+  "end": 1432,
+  "still": 1208,
+  "offset": 2637
+ },
+ {
+  "shot": 19,
+  "id": "new-eater",
+  "title": "Sever its tether",
+  "start": 4879,
+  "end": 5014,
+  "still": 4937,
+  "offset": 3000
+ },
+ {
+  "shot": 20,
+  "id": "old-custodian",
+  "title": "Bank nine lances and release",
+  "start": 153,
+  "end": 373,
+  "still": 326,
+  "offset": 3135
+ },
+ {
+  "shot": 21,
+  "id": "old-custodian",
+  "title": "Turn a bolt against its maker",
+  "start": 442,
+  "end": 555,
+  "still": 515,
+  "offset": 3355
+ },
+ {
+  "shot": 22,
+  "id": "old-horizon",
+  "title": "Cross the last surface",
+  "start": 80,
+  "end": 168,
+  "still": 138,
+  "offset": 3468
+ },
+ {
+  "shot": 23,
+  "id": "transit",
+  "title": "Fall towards the disk",
+  "start": 160,
+  "end": 301,
+  "still": 213,
+  "offset": 3556
+ },
+ {
+  "shot": 24,
+  "id": "transit",
+  "title": "Dive through the magnets",
+  "start": 2031,
+  "end": 2166,
+  "still": 2130,
+  "offset": 3697
+ },
+ {
+  "shot": 25,
+  "id": "transit",
+  "title": "Measure time dilation",
+  "start": 3353,
+  "end": 3474,
+  "still": 3411,
+  "offset": 3832
+ },
+ {
+  "shot": 26,
+  "id": "transit",
+  "title": "Fire and freeze both fragments",
+  "start": 4485,
+  "end": 4709,
+  "still": 4650,
+  "offset": 3953
+ },
+ {
+  "shot": 27,
+  "id": "transit",
+  "title": "Catch two signals in the lens",
+  "start": 6366,
+  "end": 6499,
+  "still": 6418,
+  "offset": 4177
+ },
+ {
+  "shot": 28,
+  "id": "transit",
+  "title": "Race the open sail",
+  "start": 6901,
+  "end": 7035,
+  "still": 6959,
+  "offset": 4310
+ },
+ {
+  "shot": 29,
+  "id": "transit",
+  "title": "Answer Alcyone",
+  "start": 7456,
+  "end": 7619,
+  "still": 7532,
+  "offset": 4444
+ },
+ {
+  "shot": 30,
+  "id": "mirrors",
+  "title": "Synchronize the returning images",
+  "start": 10192,
+  "end": 10377,
+  "still": 10200,
+  "offset": 4607
+ },
+ {
+  "shot": 31,
+  "id": "mirrors",
+  "title": "Fold the light into a bird",
+  "start": 10473,
+  "end": 10641,
+  "still": 10635,
+  "offset": 4792
+ },
+ {
+  "shot": 32,
+  "id": "new-first",
+  "title": "Fly beside the survivors",
+  "start": 3528,
+  "end": 3674,
+  "still": 3579,
+  "offset": 4960
+ },
+ {
+  "shot": 33,
+  "id": "new-first",
+  "title": "Lower the watch at sunrise",
+  "start": 3791,
+  "end": 4085,
+  "still": 4069,
+  "offset": 5106
+ }
+]

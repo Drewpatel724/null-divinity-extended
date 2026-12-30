@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b10">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2309121c'/%3E%3Cpath d='M9 33 22 7M18 33 31 7' stroke='%2387ecff' stroke-width='3.4'/%3E%3C/svg%3E">
+  <title>Kerr Observatory · NULL//DIVINITY</title>
+  <style>@STYLE@</style>
+</head>
+<body>
+<a class="skip" href="#experiment">Skip to experiment</a>
+<header class="top frame">
+  <div class="brand">
+    <a href="START-HERE.html" aria-label="NULL DIVINITY, start here">@MARK@</a>
+    <h1>Kerr Observatory</h1>
+  </div>
+  <nav aria-label="Edition">
+    <a href="#guide">Field guide</a>
+    <a class="film" href="Screening-Room.html?film=alcyone&amp;frame=8543">See the flight</a>
+    <a class="campaign" href="NULL-DIVINITY-Penumbra.html?preview=penumbra" target="_blank" rel="noopener">Play<span> Penumbra</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+  </nav>
+</header>
+<main class="frame">
+  <noscript>Enable JavaScript to calculate the light paths offline.</noscript>
+  <div class="chooser">
+    <nav id="exps" aria-label="Choose an experiment">
+      <button data-preset="return" aria-pressed="true"><b>01</b>Last Orbit</button>
+      <button data-preset="edge"><b>02</b>Escape edge</button>
+      <button data-preset="shell"><b>03</b>Photon shell</button>
+      <button data-preset="vortex"><b>04</b>Frame dragging</button>
+      <button data-preset="zero"><b>05</b>Negative energy</button>
+      <button data-preset="pole"><b>06</b>Over the pole</button>
+      <button data-preset="twins"><b>07</b>Twins</button>
+    </nav>
+    <select id="compact" aria-label="Choose an experiment"></select>
+    <button id="restore" title="Restore both launches and the camera">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg>Restore
+    </button>
+  </div>
+  <div id="experiment" tabindex="-1">
+    <section id="orbit" aria-label="Light paths and playback">
+      <figure id="scene">
+        <canvas id="map" tabindex="0" role="img" aria-label="Three-dimensional light paths. Drag or use the arrows to orbit. Shift pans. Plus and minus zoom. Select a path to inspect it." aria-describedby="map-alt"></canvas>
+        <figcaption id="map-alt" class="sr-only"></figcaption>
+        <div id="hud">
+          <div class="label" id="tag"></div>
+          <h2 id="headline"></h2>
+          <p id="secondary"></p>
+        </div>
+        <div id="lenses" role="group" aria-label="Camera">
+          <button id="fit" title="Fit both paths (Home)">Fit</button>
+          <button id="pole" title="View from above the north pole">Pole</button>
+          <button id="near" title="Look closely at the ergosphere">Horizon</button>
+        </div>
+        <div id="zoom">
+          <button id="minus" aria-label="Zoom out" title="Zoom out (−)">−</button>
+          <button id="plus" aria-label="Zoom in" title="Zoom in (+)">+</button>
+        </div>
+        <span id="hint">Drag to orbit · Pick a path to seek</span>
+      </figure>
+      <div id="transport" role="group" aria-label="Map clock">
+        <button id="fire" aria-keyshortcuts="r" title="Fire both rays from the start (R)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>Fire both
+        </button>
+        <div class="steps">
+          <button id="prev" aria-label="Back 0.1 seconds" title="Back 0.1 s (comma)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14-14L9 12l10 7Z"/></svg>
+          </button>
+          <button id="play" title="Play or freeze (K)" aria-label="Play" aria-keyshortcuts="k">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="glyph" d="M6 4V20L20 12Z"/></svg>
+          </button>
+          <button id="next" aria-label="Forward 0.1 seconds" title="Forward 0.1 s (period)">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7L5 19Z"/></svg>
+          </button>
+        </div>
+        <select id="rate" aria-label="Playback rate" title="Negative speeds rewind">
+          <option value="-4">−4×</option><option value="-1">−1×</option><option value="0.25">¼×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option>
+        </select>
+        <div id="timestamp"><span id="now"></span><span id="timeM"></span></div>
+        <select id="axis" aria-label="Profile by elapsed map time">
+          <option value="r">Radius</option><option value="gap">Gap</option><option value="shift">Shift</option><option value="turns">Turns</option>
+        </select>
+      </div>
+      <div id="timeline">
+        <canvas id="profile" aria-hidden="true"></canvas>
+        <input type="range" id="seek" min="0" max="96" step=".001" value="0" aria-label="Elapsed map seconds. Drag to scrub. Left and right step by 0.1 seconds.">
+      </div>
+      <div class="table-wrap">
+        <table id="readings" aria-label="Current light signals and final outcomes">
+          <thead><tr><th>Light</th><th>Radius</th><th>Shift</th><th>Turns</th><th>Closest</th><th>End</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="entries" role="group" aria-label="Jump to a disk entry" hidden></div>
+      </div>
+    </section>
+    <section id="editor" aria-label="Source and local launch directions">
+      <div id="tabs">
+        <h2>Launch sky</h2>
+        <div role="group" aria-label="Choose a ray to edit">
+          <button class="ray a" data-ray="0" title="Edit ray A" aria-label="Edit ray A">A</button>
+          <button class="ray b" data-ray="1" title="Edit ray B" aria-label="Edit ray B">B</button>
+        </div>
+      </div>
+      <div class="dial">
+        <canvas id="sky" tabindex="0" role="img" aria-label="Local equal-area aim chart. Select a point to fire in that direction. Arrows change the aim by one degree. Hold Shift for hundredths." aria-describedby="cap-desc"></canvas>
+        <div id="cap-desc">
+          <dl>
+            <dt>Capture</dt><dd id="capture"></dd>
+            <dt>Escape</dt><dd id="escape"></dd>
+          </dl>
+          <a href="#cone">How to aim</a>
+        </div>
+      </div>
+      <p class="short">Aim inside the gold line for capture. The centre points inward. The rim points out.</p>
+      <div class="probe">
+        <button id="probe" title="Replace both launches with a pair across the nearest capture boundary">Probe the edge</button>
+        <select id="offset" title="Angular offset on each side of the edge" aria-label="Angular offset per ray">
+          <option value=".002">±0.002°</option><option value=".02">±0.02°</option>
+          <option value=".18" selected>±0.18°</option><option value="2">±2°</option>
+        </select>
+      </div>
+      <div id="direction"></div>
+      <div class="subhead">
+        <h3>Source</h3>
+        <label id="linked"><input type="checkbox" id="sync">Share position</label>
+      </div>
+      <div id="source"></div>
+      <div class="meta"><span>Penumbra solver</span><span>a / M = 0.998</span></div>
+    </section>
+  </div>
+  <div id="reading">
+    <div>
+      <h2 id="lesson"></h2>
+      <p id="note"></p>
+    </div>
+    <div>
+      <h3>Try this</h3>
+      <p id="tip"></p>
+    </div>
+  </div>
+  <details id="numbers">
+    <summary>Inspect the numbers <span>Physical units · Constants · Data export</span></summary>
+    <div class="analysis">
+      <div>
+        <h3>A scale for the hole</h3>
+        <label for="mass">Mass in Suns</label> <input id="mass" type="number" value="1000000" step="any" min="1" max="1000000000000">
+        <p id="units"></p>
+        <p id="si"></p>
+        <p>Changing the mass rescales the numbers here. The game uses its own map scale.</p>
+      </div>
+      <div>
+        <h3>Constants of motion</h3>
+        <table id="constants" aria-label="Photon constants normalized by emitted frequency">
+          <thead><tr><th>Ray</th><th>E</th><th>L / M</th><th>Q / M²</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p>We set the photon’s local emission frequency to one. E is its conserved energy, L its axial angular momentum and Q its Carter constant.</p>
+        <button id="csv">Export both paths as CSV ↓</button>
+      </div>
+    </div>
+  </details>
+  <section id="guide">
+    <h2>Field guide</h2>
+    <div class="guide-copy">
+      <article>
+        <h3>Two signals, one clock</h3>
+        <p>This is a separate instrument running Penumbra’s photon solver. Both signals leave at map time zero. A solid line shows the path so far. Dashes show where the calculation leads. Circles identify A and diamonds identify B.</p>
+        <p>Play continues from the cursor. Fire both restarts the experiment. Drag across the graph or pick a path on the map to seek. Select a value under Closest or End to visit that moment. Triangles mark the first two entries per ray into the flared disk. Select an entry to inspect the crossing at map time, before its light reaches an observer.</p>
+      </article>
+      <article id="cone">
+        <h3>Find the boundary</h3>
+        <p>The aim chart unwraps the whole sky around the selected source. Equal areas represent equal solid angles. East points with the spin. Azimuth counts from inward toward east. Elevation lifts toward local north.</p>
+        <p>Probe the edge sends A and B to opposite sides of the nearest sampled critical direction. The angle is the offset of each ray. The game traces ordinary launches for up to 96 map seconds and paired shots for up to 192. The longer window applies to Twins, Escape edge and Probe the edge. Editing a launch gives it the ordinary window. Either trace can reach 2,048 samples. “Limit” means the outcome is still undecided.</p>
+      </article>
+      <article>
+        <h3>Read the map</h3>
+        <p>The black sphere marks the outer horizon at 1.06321 M. The copper mesh is the static limit. Between them, rotation drags every future-directed path with it. Faint rings lie one M apart on the equator.</p>
+        <p>These are Boyer–Lindquist coordinates drawn on a sphere at each radius. They show the route in the game’s map, without lensing the view. The radius is a coordinate, so ruler distances need not match a local measuring tape.</p>
+      </article>
+      <article>
+        <h3>Read the numbers</h3>
+        <p>Shift compares locally measured light frequency with the emission frequency. Each reading uses a nearby observer with zero angular momentum. Above 1 means a blueshift. Positive turns follow the spin. Closest gives the smallest radius reached during the trace.</p>
+        <p>Gap is the coordinate radius minus the horizon radius. Capture stops just outside the horizon at 1.06421 M. Escape stops at 25.6 M on the way out. Only the original Last Orbit launches stop at the receiver. Readings hold at each endpoint.</p>
+      </article>
+      <article>
+        <h3>Map time and mass</h3>
+        <p>A length M means GM/c². A time M means GM/c³. The game maps these to 300 metres and 300/395 seconds. Map time is the coordinate clock. A clock at a fixed position runs at a different rate, while light itself has no rest frame.</p>
+        <p>For the Last Orbit receiver on the equator, multiply map time by √(1 − 2/11.5). Both delay readings compare the same two arrivals.</p>
+      </article>
+      <article>
+        <h3>Hands and keys</h3>
+        <p>Drag or focus the map and use arrows to turn. Hold <kbd>Shift</kbd> to pan. Pinch, scroll or press <kbd>+</kbd> and <kbd>−</kbd> to zoom. Two fingers pan. <kbd>Home</kbd> fits both rays. On the aim chart, arrows steer by 1° or 0.01° with <kbd>Shift</kbd>.</p>
+        <p><kbd>R</kbd> fires both rays. <kbd>K</kbd> plays or freezes. <kbd>,</kbd> and <kbd>.</kbd> step by 0.1 seconds. <kbd>1</kbd> and <kbd>2</kbd> select a ray. Use the experiment menu to return to any original pair.</p>
+      </article>
+    </div>
+  </section>
+  <p class="sr-only" id="announce" role="status"></p>
+</main>
+<footer class="frame foot">
+  <small>NULL//DIVINITY &nbsp; / &nbsp; Penumbra · Kerr Observatory</small>
+  <nav aria-label="Companion pages">
+    <a href="START-HERE.html">Start here</a>
+    <a href="Screening-Room.html?film=alcyone&amp;frame=8543">Watch Last Orbit</a>
+    <a href="#experiment">Back to the map ↑</a>
+  </nav>
+</footer>
+<template id="licences">@LEGAL@</template>
+<script>@SCRIPT@</script>
+</body>
+</html>

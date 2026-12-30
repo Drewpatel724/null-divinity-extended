@@ -1,0 +1,146 @@
+[
+  {
+    "id": "aster",
+    "step": 1110,
+    "title": "Aster’s berth",
+    "sides": [
+      {
+        "label": "Aster escaped",
+        "description": "Aster turns its window toward you. Two faces, one raised hand and the old gold bird fill the space above the pier.",
+        "sha256": "d78e34809c570313413f4841840e8e8d6e4769d36d6cfed6ce729e7c8c91e876"
+      },
+      {
+        "label": "Aster was lost",
+        "description": "The bearing leads to the last signal. A hoop marks the empty berth. The bird is still here.",
+        "sha256": "b21f4d2cfe282e7d9ecd9fc2af6e38e6c9ec739ee2ea44d15b85b7625bb863f7"
+      }
+    ],
+    "identicalPose": false
+  },
+  {
+    "id": "population",
+    "step": 900,
+    "title": "The harbour windows",
+    "sides": [
+      {
+        "label": "2,048 families",
+        "description": "The windows climbing the curve of the building behind Aster are full of people. Look just below the tree.",
+        "sha256": "3df4b250889a890675fff47d902a61e28d5072ddafc69921a5d318ad353f88dd"
+      },
+      {
+        "label": "1,434 families",
+        "description": "Several rows below the tree are dark. The display counts the launches you saved during the Exodus.",
+        "sha256": "955594de9d2a067e1d8d4185c9bf8f1156a34f16ca872dfa9e4f123cccfa74ca"
+      }
+    ],
+    "identicalPose": true
+  },
+  {
+    "id": "reply",
+    "step": 1020,
+    "title": "An answered wave",
+    "sides": [
+      {
+        "label": "Waved back",
+        "description": "You answered at the first window. The suit lifts its right hand again in time with the child.",
+        "sha256": "3223ea56438d5b27d6779808080292d1cf37bfacb83b1536702fb84fc603be01"
+      },
+      {
+        "label": "Stayed silent",
+        "description": "The child still waves. Your hand stays low. Both flights are looking through the same glass.",
+        "sha256": "d95a2a9e00764483963b713895059dec747bdf4e5bd7729ea1bb3c30783eb6cf"
+      }
+    ],
+    "identicalPose": true
+  },
+  {
+    "id": "bird",
+    "step": 1170,
+    "title": "A gift from the fleet",
+    "sides": [
+      {
+        "label": "Returned the bird",
+        "description": "The folded paper bird waits at the right of the cabin. This flight brought it back in Chapter 7.",
+        "sha256": "3189e4cae79f696955ac8c25b305ddecaca85f3a47de9fc3a48a9ce3d02d7fa7"
+      },
+      {
+        "label": "Left it behind",
+        "description": "A round light waits instead. The family was rescued in both flights.",
+        "sha256": "9d5172b67d054a4e03d8430d7239a484d7d30804f73db01e56178962e7c9a5bd"
+      }
+    ],
+    "identicalPose": true
+  },
+  {
+    "id": "keep",
+    "step": 2250,
+    "title": "The last choice",
+    "sides": [
+      {
+        "label": "Gave up time",
+        "description": "The winding key stands on the dial at the right. Your hands drop away as the paper bird takes flight.",
+        "sha256": "77dee5e301efd6536f5fbe74a4ccdf427eb4fa2b1e919d5917bf8b7f1a6372e0"
+      },
+      {
+        "label": "Kept time",
+        "description": "The dial is empty. Both hands stay bright and the watch still answers to you. The bird takes the same path.",
+        "sha256": "30aae82c74c8759e82405b77b26070a7c21edba8de2a58165a933ab5ef226980"
+      }
+    ],
+    "identicalPose": true
+  },
+  {
+    "id": "echo",
+    "step": 2340,
+    "title": "Aster’s echo",
+    "sides": [
+      {
+        "label": "Carried the echo",
+        "description": "Follow the fine inner line of the broken ring from the peak on the left toward the bird. It runs through the gaps.",
+        "sha256": "258f50b26203a3e9192ad4266e3764efa29d1de5e0a98b152ad76d36dd6f4610"
+      },
+      {
+        "label": "Left it behind",
+        "description": "A little light remains on the broken plates. The line between them fades into the sky.",
+        "sha256": "48f2a654ba8c49f4aaa8d5f181ff7d26c721994ca6ff2865911c17f4b9195160"
+      }
+    ],
+    "identicalPose": true
+  },
+  {
+    "id": "brood",
+    "step": 2700,
+    "title": "The crossing flock",
+    "sides": [
+      {
+        "label": "Hatched the brood",
+        "description": "A flock crosses the band of light above the eastern pass. These are the young you gave time to inside the Eater.",
+        "sha256": "ed600ae5b4b0639e2c3fa4830733761da94d4091bd69b8ad9b03156380a4ca80"
+      },
+      {
+        "label": "Left the eggs",
+        "description": "The space above the pass is quiet. The paper bird still flies out alone.",
+        "sha256": "c3f37645cb4150cd8be29e718f9fe1ff514c809c48e6e741ddefd3146f441369"
+      }
+    ],
+    "identicalPose": true
+  },
+  {
+    "id": "nursery",
+    "step": 3420,
+    "title": "The nursery",
+    "sides": [
+      {
+        "label": "Rescued the school",
+        "description": "Look just above the water, to the right of the sun. The blue school from the ocean has come down to the harbour.",
+        "sha256": "5544d36203a01fd078bff02233c3f50f083fbd376bb48078c7f13ca1edb4a7d0"
+      },
+      {
+        "label": "Missed the nursery",
+        "description": "Only the smaller, dark flock crosses the pass. The water beneath it is empty.",
+        "sha256": "9a3eef06285959ba557a7264fe43af508e6ad7ba4c4bff330fee10d25e211735"
+      }
+    ],
+    "identicalPose": true
+  }
+]

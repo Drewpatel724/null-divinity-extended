@@ -1,0 +1,15 @@
+node_modules/
+artifacts/
+test-web/
+dist/
+NULL-DIVINITY.html
+*.log
+.DS_Store
+flight.json
+
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.vercel/
+*.tmp

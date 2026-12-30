@@ -1,0 +1,81 @@
+{
+  "spring": {
+    "caption": {
+      "description": "Entirely original instrumental science fiction game score. Intimate clockwork chamber music at 72 BPM, full stereo, pure high fidelity. A celesta hovers over very quiet tuned metal and breathy bowed glass. Fragments of a fragile five-note upward question return inverted over a very low bass clarinet and an almost inaudible continuous analog organ pedal. A soft plucked cello heartbeat, harmonic swells and delicate bell attacks. Precise, distant, a child waving through the window of a spacecraft at the end of time. Tense then tender. Long cool reflections. Leave space for environmental effects. No vocals, speech, footsteps or conventional percussion. Begin and end with the same quiet sustained pedal for a clean loop."
+    },
+    "seed": 8047,
+    "seconds": 49.6
+  },
+  "strata": {
+    "caption": {
+      "description": "An original underwater game score in seamless wide stereo. Instrumental electroacoustic chamber ensemble, huge floating sense of scale, luminous, curious, through a deep cool blue. A bass flute with liquid breath, struck steel bowls answering a muted harp in deliberate uneven 7-beat phrases, low contrabass and slowly shifting modular synth currents, gentle restrained orchestra well behind them. Subtle filtered 84 bpm pulse gathers around the middle in an urgent undertow then recedes. No vocals or synthetic choir. Dark quiet bass and watery glass shimmers at both ends for a loop. Very clean and dynamic with space for the sound of the sea."
+    },
+    "seed": 8047,
+    "seconds": 96
+  },
+  "ledger": {
+    "caption": {
+      "description": "Original contemporary orchestral ambient instrumental for deep space exploration, restrained and mysterious, 62 BPM drifting irregular pulse. The ancient hall of lost universes. Haunting bowed tuned gongs, vast distant double bass, quiet bassoon, glass harmonica and string harmonics hovering far above. A three-beat recurring pizzicato question is answered by its reversal in the metallic hall. Wide detailed natural hall reverb. Hushed, ancient and slightly frightening, slowly increasing motion, low dramatic gravity near the middle, receding to a strange silver chord at the end. Start and end almost still with just the sound of the resonating metal, easy to loop. No voices, drum beat, vocal effects or speech."
+    },
+    "seed": 8047,
+    "seconds": 87.4
+  },
+  "heart": {
+    "caption": {
+      "description": "An entirely original instrumental contemporary symphonic score for an enormous living organism. Uneven deep drum pulses like a slow biological heart, breathy contrabass flute, contrabass trombone and urgent viola tremolos against a huge distorted modular synth bass. 92 bpm with accelerating subdivisions. Very detailed and visceral, weighty and breathtaking but with space between gestures for in-game sound. Rising unison cellos, strange inverted harmony over a persistent rhythmic low tone. Threat and awe gradually turn to compassion. No singing, voices, spoken words or choir. No dialogue, animal sounds or trailer effects. The first and last seconds hover on the same soft bass pulse to make a musical loop."
+    },
+    "seed": 7944,
+    "seconds": 102.4,
+    "sections": [
+      {
+        "start": 0,
+        "end": 29,
+        "description": "Deep sudden bass pulse, enormous horns in slow syncopated waves against rasping high strings. Establish a dark living system."
+      },
+      {
+        "start": 29,
+        "end": 62,
+        "description": "Enter a cave of living tissue. Drums become close, low and dry, low flute and bass harmonics, dangerous clocklike ostinato."
+      },
+      {
+        "start": 62,
+        "end": 92,
+        "description": "Return of the full strings, cello, huge low wind and heartbeat. A powerful but humane orchestral surge."
+      },
+      {
+        "start": 92,
+        "end": 102.4,
+        "description": "Fall away to sustained low brass and a gentle pulse."
+      }
+    ]
+  },
+  "east": {
+    "caption": {
+      "description": "Delicate original instrumental game ending music in stereo. An old felt piano quietly answers a tiny high celesta. Very slow at 64 BPM, sparse, close felt and hammer noise, glassy resonant overtones. The sound of a huge cold universe becoming small and human. A single viola and low string ensemble emerge and finally resolve a suspended dissonance as the first sun rises. Warm legato and a beautifully natural room, ample air around the notes. No speech, voices, choir, drums or triumphal brass. Unforced honest and tender. First and last 3 seconds very soft, natural decay for looping."
+    },
+    "seed": 7841,
+    "seconds": 78.8,
+    "sections": [
+      {
+        "start": 0,
+        "end": 28,
+        "description": "Hushed piano, a small wandering, questioning celesta phrase and almost silent deep string harmonics."
+      },
+      {
+        "start": 28,
+        "end": 43,
+        "description": "Suspended breath. A plaintive viola line answers the piano in the lower register."
+      },
+      {
+        "start": 43,
+        "end": 61,
+        "description": "Warm blooming major chord, several quiet divisi strings moving independently, emotional but understated."
+      },
+      {
+        "start": 61,
+        "end": 78.8,
+        "description": "Just the close-miked piano once more. Hold a quiet glowing overtone, long natural decay into silence."
+      }
+    ]
+  }
+}

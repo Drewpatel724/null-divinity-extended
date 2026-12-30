@@ -1,0 +1,80 @@
+
+.journey{max-width:830px;scroll-margin-top:108px}
+.journey img,.before-after img{width:100%;height:auto;aspect-ratio:16/9}
+.journey .film-strip,.journey .film-strip>div,.sample-view figcaption>div{
+  display:flex;gap:11px;align-items:center;justify-content:space-between
+}
+.film-strip{margin:18px 0}
+.film-strip label{min-width:0;flex:1}
+.film-strip select{
+  display:block;width:100%;min-width:0;max-width:428px;background:#101a24;
+  padding:11px 13px;border:1px solid #415467;border-radius:4px;font-size:16px
+}
+.film-strip>div{font:13px var(--mono);color:var(--quiet)}
+.film-strip button{
+  width:46px;height:44px;color:var(--cyan);font:22px/1 var(--mono);
+  background:#101b26;border:1px solid var(--rule);border-radius:4px;text-align:center
+}
+.film-strip button:hover{border-color:var(--cyan)}
+.readback{touch-action:pan-y pinch-zoom}
+.sample-view figcaption>div{margin:23px 0 9px;font:500 clamp(21px,2vw,30px)/1.19 var(--display);letter-spacing:-.024em}
+.sample-view time{color:var(--gold);font:14px var(--mono);letter-spacing:0}
+.sample-view[hidden]{display:none}
+.sample-view figcaption p{margin-bottom:18px}
+.sample-view dl{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:14px;margin:0 0 13px;padding:18px 0;border-block:1px solid var(--rule)}
+.sample-view dt{color:var(--quiet);font:12px var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.sample-view dd{font:17px var(--mono);color:var(--cyan);margin-top:7px}
+.reading .journey .key{color:var(--quiet);font:13px/1.66 var(--mono);margin-bottom:40px}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:1.48em 0 1.72em}
+.before-after figcaption{font-size:15px;color:var(--muted);line-height:1.5}
+.before-after figcaption b{display:block;font:13px var(--mono);color:var(--gold);margin:13px 0 6px}
+@media(max-width:1100px){
+  .sample-view dl{grid-template-columns:1fr 1.4fr}
+}
+@media(max-width:640px){
+  .before-after{grid-template-columns:1fr}
+  .journey .film-strip{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+  .film-strip select{max-width:none}
+  .sample-view figcaption>div{align-items:start}
+  .sample-view time{font-size:13px}
+  .sample-view dd{font-size:15px}
+  .sample-view dt{font-size:11px}
+}
+@media print{.film-strip{display:none!important}.sample-view dl{grid-template-columns:repeat(4,1fr)}}
+
+#shore{
+  margin:34px 0 42px;border-block:1px solid var(--rule);max-width:830px;
+  padding:32px 0 25px;scroll-margin-top:82px
+}
+#shore h4{font:500 clamp(26px,2.7vw,38px)/1.2 var(--display);letter-spacing:-.02em;margin:15px 0}
+#shore .eyebrow{font-size:11px;color:var(--gold)}
+.shore-selector{display:flex;align-items:center;gap:10px;margin:10px 0 14px}
+.shore-selector label{min-width:0;flex:1}
+.shore-selector select{
+  display:block;border:1px solid #405568;border-radius:4px;
+  background:#0d171f;width:100%;min-width:0;font-size:16px;padding:10px 11px
+}
+.shore-selector time{color:var(--gold);font:14px var(--mono)}
+.shore-switch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px}
+.shore-switch button{
+  border-bottom:2px solid var(--rule);min-height:48px;padding:8px 6px;
+  font-weight:500;font-size:clamp(15px,1.2vw,17px);text-align:center;color:#bdd0dd
+}
+.shore-switch button:focus-visible{outline-offset:-3px}
+.shore-switch button:hover{color:#fff}
+.shore-switch button[aria-pressed="true"]{color:var(--cyan);border-color:var(--cyan);background:#10232b}
+.shore-pictures img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b0f14}
+.shore-pictures figcaption{font:400 clamp(16px,1.2vw,19px)/1.53 Grotesk,sans-serif;max-width:72ch;margin:17px 0 11px}
+#shore .key{font-size:14px;line-height:1.6;color:var(--quiet);margin:0}
+#shore .shore-note{color:#d3b688;margin:.25em 0 .7em}
+#shore [hidden]{display:none}
+@media(max-width:520px){
+  .shore-selector{flex-wrap:wrap;gap:12px}
+  .shore-selector label{min-width:100%}
+  .shore-selector time{font-size:12px}
+  .shore-selector time::before{content:"Chapter time   ";color:var(--quiet)}
+}
+@media print{
+  .shore-selector,.shore-switch,#shore .key{display:none}
+  #shore{break-inside:avoid}
+}

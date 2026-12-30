@@ -1,0 +1,153 @@
+{
+  "original": {
+    "viewport": [
+      1000,
+      563
+    ],
+    "count": 10,
+    "payload": 6966720,
+    "rows": {
+      "/": 2927,
+      "/main.css": 26632,
+      "/firmament-FK2EXJEZ.webp": 1329252,
+      "/molt-wide-YLXFAHKD.webp": 426676,
+      "/main.js": 1742949,
+      "/space-grotesk-latin-500-normal-OSITIYY7.woff2": 13476,
+      "/vesper-RRY4G3CF.mp3": 1935884,
+      "/awakening-5QMB2HI6.mp3": 183644,
+      "/resonance-P3NFUNLU.mp3": 727868,
+      "/interval-PCMLZA2A.mp3": 577412
+    }
+  },
+  "home": {
+    "viewport": [
+      1000,
+      563
+    ],
+    "count": 16,
+    "payload": 12992569,
+    "rows": {
+      "/": 5448,
+      "/main.css": 36351,
+      "/firmament-FK2EXJEZ.webp": 1329252,
+      "/molt-wide-YLXFAHKD.webp": 426676,
+      "/main.js": 4387836,
+      "/shore-5W37QDZT.webp": 774920,
+      "/shore-lights-CNWFMNDI.webp": 257846,
+      "/plasma-5ZXPKKST.webp": 3121054,
+      "/tide-CQCXXM3S.webp": 1002762,
+      "/drops-RPODZPM6.webp": 106504,
+      "/air-SFJEVXFT.webp": 596196,
+      "/ibm-plex-mono-latin-500-normal-OS3MS5TV.woff2": 14184,
+      "/oxanium-latin-500-normal-4OGE7YOW.woff2": 8552,
+      "/space-grotesk-latin-500-normal-OSITIYY7.woff2": 13476,
+      "/awakening-5QMB2HI6.mp3": 183644,
+      "/resonance-P3NFUNLU.mp3": 727868
+    }
+  },
+  "extended": {
+    "viewport": [
+      1000,
+      563
+    ],
+    "count": 16,
+    "payload": 12992569,
+    "rows": {
+      "/": 5448,
+      "/main.css": 36351,
+      "/firmament-FK2EXJEZ.webp": 1329252,
+      "/molt-wide-YLXFAHKD.webp": 426676,
+      "/main.js": 4387836,
+      "/space-grotesk-latin-500-normal-OSITIYY7.woff2": 13476,
+      "/ibm-plex-mono-latin-500-normal-OS3MS5TV.woff2": 14184,
+      "/shore-5W37QDZT.webp": 774920,
+      "/shore-lights-CNWFMNDI.webp": 257846,
+      "/plasma-5ZXPKKST.webp": 3121054,
+      "/tide-CQCXXM3S.webp": 1002762,
+      "/air-SFJEVXFT.webp": 596196,
+      "/drops-RPODZPM6.webp": 106504,
+      "/oxanium-latin-500-normal-4OGE7YOW.woff2": 8552,
+      "/awakening-5QMB2HI6.mp3": 183644,
+      "/resonance-P3NFUNLU.mp3": 727868
+    }
+  },
+  "penumbra": {
+    "viewport": [
+      1000,
+      563
+    ],
+    "count": 16,
+    "payload": 12992569,
+    "rows": {
+      "/": 5448,
+      "/main.css": 36351,
+      "/firmament-FK2EXJEZ.webp": 1329252,
+      "/molt-wide-YLXFAHKD.webp": 426676,
+      "/main.js": 4387836,
+      "/space-grotesk-latin-500-normal-OSITIYY7.woff2": 13476,
+      "/ibm-plex-mono-latin-500-normal-OS3MS5TV.woff2": 14184,
+      "/shore-5W37QDZT.webp": 774920,
+      "/shore-lights-CNWFMNDI.webp": 257846,
+      "/plasma-5ZXPKKST.webp": 3121054,
+      "/tide-CQCXXM3S.webp": 1002762,
+      "/air-SFJEVXFT.webp": 596196,
+      "/drops-RPODZPM6.webp": 106504,
+      "/oxanium-latin-500-normal-4OGE7YOW.woff2": 8552,
+      "/awakening-5QMB2HI6.mp3": 183644,
+      "/resonance-P3NFUNLU.mp3": 727868
+    }
+  },
+  "ocean": {
+    "viewport": [
+      896,
+      504
+    ],
+    "count": 17,
+    "payload": 16364403,
+    "rows": {
+      "/": 5448,
+      "/main.css": 36351,
+      "/molt-wide-YLXFAHKD.webp": 426676,
+      "/firmament-FK2EXJEZ.webp": 1329252,
+      "/main.js": 4387836,
+      "/space-grotesk-latin-500-normal-OSITIYY7.woff2": 13476,
+      "/ibm-plex-mono-latin-500-normal-OS3MS5TV.woff2": 14184,
+      "/shore-5W37QDZT.webp": 774920,
+      "/shore-lights-CNWFMNDI.webp": 257846,
+      "/plasma-5ZXPKKST.webp": 3121054,
+      "/tide-CQCXXM3S.webp": 1002762,
+      "/drops-RPODZPM6.webp": 106504,
+      "/air-SFJEVXFT.webp": 596196,
+      "/swell-NGMVYOJI.webp": 3371834,
+      "/oxanium-latin-500-normal-4OGE7YOW.woff2": 8552,
+      "/awakening-5QMB2HI6.mp3": 183644,
+      "/resonance-P3NFUNLU.mp3": 727868
+    }
+  },
+  "phone": {
+    "viewport": [
+      390,
+      844
+    ],
+    "count": 16,
+    "payload": 12812019,
+    "rows": {
+      "/": 5448,
+      "/main.css": 36351,
+      "/firmament-FK2EXJEZ.webp": 1329252,
+      "/molt-tall-QMDNLDIA.webp": 246126,
+      "/main.js": 4387836,
+      "/space-grotesk-latin-500-normal-OSITIYY7.woff2": 13476,
+      "/ibm-plex-mono-latin-500-normal-OS3MS5TV.woff2": 14184,
+      "/shore-5W37QDZT.webp": 774920,
+      "/shore-lights-CNWFMNDI.webp": 257846,
+      "/plasma-5ZXPKKST.webp": 3121054,
+      "/tide-CQCXXM3S.webp": 1002762,
+      "/air-SFJEVXFT.webp": 596196,
+      "/drops-RPODZPM6.webp": 106504,
+      "/oxanium-latin-500-normal-4OGE7YOW.woff2": 8552,
+      "/awakening-5QMB2HI6.mp3": 183644,
+      "/resonance-P3NFUNLU.mp3": 727868
+    }
+  }
+}

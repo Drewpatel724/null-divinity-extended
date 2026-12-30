@@ -1,0 +1,117 @@
+<a class="skip" href="#glass">Skip to comparison</a>
+<header class="top frame">
+  <div class="brand">@MARK@<h1 class="label">Inside Penumbra</h1></div>
+  <nav aria-label="On this page"><a href="#glass">Frames</a><a href="#sound">Sound</a></nav>
+</header>
+<main class="frame">
+  <noscript>This offline viewer needs JavaScript to compare the frames and play sound.</noscript>
+  <div id="glass" class="ribbon">
+    <div>
+      <div class="eyebrow"><span id="where"></span><span id="clock"></span></div>
+      <h2 id="scene"></h2>
+    </div>
+    <div class="step">
+      <button id="prev" aria-label="Previous scene" title="Previous scene">@ARROW@</button>
+      <span class="count" id="count"></span>
+      <button id="next" aria-label="Next scene" title="Next scene">@ARROW@</button>
+    </div>
+  </div>
+
+  <div class="comparison">
+    <section aria-labelledby="scene">
+      <div id="stage" role="group" aria-label="Drag the divider to reveal each view">
+        <img id="right" draggable="false" alt="">
+        <div id="mask"><img id="left" draggable="false" alt=""></div>
+        <div id="labels" aria-hidden="true"><span class="label" id="aLabel">Before</span><span class="label" id="bLabel">After</span></div>
+        <div id="edge"><span>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 14l-6 6 6 6m10-12 6 6-6 6"/></svg>
+        </span></div>
+        <input type="range" id="divider" aria-label="Reveal the left image" aria-describedby="hint" min="0" max="100" value="50">
+      </div>
+      <div class="bar">
+        <div class="segments" id="look" role="group" aria-label="Compare the captures">
+          <button id="before">Before</button>
+          <button id="both">Split</button>
+          <button id="after">After</button>
+        </div>
+        <div class="segments right" role="group" aria-label="Image scale">
+          <button id="fit" title="Fit the full frame">Fit</button>
+          <button id="actual" title="One source pixel per CSS pixel" aria-label="Actual size">100%</button>
+          <button id="zoom" title="Magnify the selected detail" aria-label="Double size">200%</button>
+        </div>
+      </div>
+      <div class="lines" aria-live="polite">
+        <p id="note"></p>
+        <label id="pass" hidden><input id="earlier" type="checkbox"> Show first pass on the left</label>
+      </div>
+      <div class="sub" id="hint"></div>
+    </section>
+    <aside aria-label="Choose a comparison">
+      <div class="catalog"><span class="label">Frame pairs</span><span id="resolution"></span></div>
+      <div id="list"></div>
+      @MOVIE@
+    </aside>
+  </div>
+
+  <section id="sound" aria-labelledby="sound-title">
+    <div>
+      <div class="eyebrow">The left glove</div>
+      <h2 id="sound-title">Load on the line</h2>
+      <p>Listen for the latch, the split and the release. Switch tracks while the sound plays to hear the winch inside the effects mix.</p>
+      <p class="sub">The isolated cuff is quiet. Stereo headphones help.</p>
+    </div>
+    <div class="soundPanel">
+      <div class="bar">
+        <div id="tracks" role="group" class="segments" aria-label="Sound track">
+          <button>Before</button><button>After</button><button>Cuff only</button>
+        </div>
+        <span class="time" id="elapsed">0:00 / 0:12</span>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Play" title="Play">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6l16 10-16 10Z"/></svg>
+        </button>
+        <div class="waves">
+          <div id="signal">
+            <svg viewBox="0 0 720 214" aria-hidden="true" preserveAspectRatio="none">
+              <path id="waveL"/><path id="waveR"/>
+              <path d="M240 0V214M480 0V214" stroke="#adc2c7" stroke-opacity=".4" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span id="needle"></span>
+            <input type="range" min="0" max="12" step="0.01" value="0" aria-label="Playback position" id="seek">
+          </div>
+          <div id="jumps" role="group" aria-label="Jump to an excerpt">
+            <button>Latch</button><button>Split</button><button>Release</button>
+          </div>
+        </div>
+      </div>
+      <p class="sub" id="listening" aria-live="polite"></p>
+    </div>
+  </section>
+  <details id="record">
+    <summary>How the comparisons work</summary>
+    <div class="method">
+      <div>
+        <h3>Flight recorder</h3>
+        <p>An automated pilot flew each scene. The page builder matches the recorded step, mission phase, position and gaze before pairing frames. The flight clock counts 60 steps per second. The camera values are rounded to the precision shown.</p>
+        <p>Images are the original JPEG captures. Fit shows the whole frame. At 100%, a source pixel covers one CSS pixel. At 200%, each covers two. Magnification moves both views together. Press [ or ] to change scenes.</p>
+        <p>Before shows the earlier edition. After shows the revised game. When available, First pass isolates an earlier lighting trial. Light age compares two flights in the same build. The second flight adds a single E press after 0.05 seconds.</p>
+      </div>
+      <div>
+        <h3>Current frame</h3>
+        <dl id="stats"></dl>
+        <p>Draw and triangle counts describe this sample. They do not measure frame time.</p>
+      </div>
+      <div>
+        <h3>Suit recorder</h3>
+        <p>The game’s Web Audio mix was recorded at 48 kHz in stereo during the cuff tests. Music and voices were muted. Each four-second excerpt has a 25 ms fade at the edges. Flight times begin at 42.93, 67.75 and 81.60 seconds.</p>
+        <p>The upper trace shows the left channel and the lower trace shows the right. Each measures the original signal in 1/60-second intervals from −72 to 0 dBFS. Audio here uses stereo MP3.</p>
+      </div>
+    </div>
+  </details>
+</main>
+<footer class="foot frame">
+  <span class="label">NULL//DIVINITY &nbsp; / &nbsp; Penumbra</span>
+  <nav><a href="#glass">Back to frames ↑</a></nav>
+</footer>
+<script type="application/json" id="take">@DATA@</script>

@@ -1,0 +1,841 @@
+{
+  "adapter": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+  "mode": "performance",
+  "bookmarks": false,
+  "swap": false,
+  "pilot": false,
+  "width": 320,
+  "rounds": 5,
+  "summary": {
+    "switches": 30,
+    "comparisons": 18,
+    "heapGrowthMiB": 1.1,
+    "backingGrowthMiB": 0,
+    "drift": []
+  },
+  "rows": [
+    {
+      "cycle": 0,
+      "id": "opening",
+      "geometries": 19,
+      "textures": 12,
+      "programs": 11,
+      "references": 12,
+      "calls": 45,
+      "triangles": 65074,
+      "handles": {
+        "Buffer": 138,
+        "VertexArray": 20,
+        "Program": 11,
+        "Texture": 16,
+        "Framebuffer": 7,
+        "Renderbuffer": 1
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [],
+      "heapMiB": 32.06,
+      "backingMiB": 39.89
+    },
+    {
+      "cycle": 1,
+      "id": "second",
+      "geometries": 38,
+      "textures": 13,
+      "programs": 25,
+      "references": 28,
+      "phase": 0,
+      "calls": 78,
+      "triangles": 378224,
+      "handles": {
+        "Buffer": 268,
+        "VertexArray": 39,
+        "Program": 25,
+        "Texture": 17,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [],
+      "owner": "second",
+      "heapMiB": 33.1,
+      "backingMiB": 42.76
+    },
+    {
+      "cycle": 1,
+      "id": "ocean",
+      "geometries": 37,
+      "textures": 14,
+      "programs": 22,
+      "references": 23,
+      "phase": 0,
+      "calls": 9,
+      "triangles": 10202,
+      "handles": {
+        "Buffer": 252,
+        "VertexArray": 38,
+        "Program": 22,
+        "Texture": 18,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 33.66,
+      "backingMiB": 77.68
+    },
+    {
+      "cycle": 1,
+      "id": "archive",
+      "geometries": 56,
+      "textures": 15,
+      "programs": 29,
+      "references": 34,
+      "phase": 0,
+      "calls": 52,
+      "triangles": 304392,
+      "handles": {
+        "Buffer": 345,
+        "VertexArray": 57,
+        "Program": 29,
+        "Texture": 19,
+        "Framebuffer": 10,
+        "Renderbuffer": 4
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 34.72,
+      "backingMiB": 89.19
+    },
+    {
+      "cycle": 1,
+      "id": "eater",
+      "geometries": 45,
+      "textures": 13,
+      "programs": 35,
+      "references": 44,
+      "phase": 0,
+      "calls": 17,
+      "triangles": 174860,
+      "handles": {
+        "Buffer": 292,
+        "VertexArray": 46,
+        "Program": 35,
+        "Texture": 17,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 34.87,
+      "backingMiB": 87.85
+    },
+    {
+      "cycle": 1,
+      "id": "morning",
+      "geometries": 49,
+      "textures": 15,
+      "programs": 27,
+      "references": 33,
+      "phase": 0,
+      "calls": 82,
+      "triangles": 377486,
+      "handles": {
+        "Buffer": 359,
+        "VertexArray": 50,
+        "Program": 27,
+        "Texture": 19,
+        "Framebuffer": 9,
+        "Renderbuffer": 3
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 38.97,
+      "backingMiB": 79.71
+    },
+    {
+      "cycle": 1,
+      "id": "penumbra",
+      "geometries": 54,
+      "textures": 18,
+      "programs": 28,
+      "references": 29,
+      "phase": 0,
+      "calls": 23,
+      "triangles": 156690,
+      "handles": {
+        "Buffer": 334,
+        "VertexArray": 55,
+        "Program": 28,
+        "Texture": 22,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 35.95,
+      "backingMiB": 85.76
+    },
+    {
+      "cycle": 2,
+      "id": "second",
+      "geometries": 41,
+      "textures": 16,
+      "programs": 25,
+      "references": 28,
+      "phase": 0,
+      "calls": 78,
+      "triangles": 378224,
+      "handles": {
+        "Buffer": 280,
+        "VertexArray": 42,
+        "Program": 25,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [],
+      "owner": "second",
+      "heapMiB": 35.87,
+      "backingMiB": 70.04
+    },
+    {
+      "cycle": 2,
+      "id": "ocean",
+      "geometries": 40,
+      "textures": 17,
+      "programs": 22,
+      "references": 23,
+      "phase": 0,
+      "calls": 9,
+      "triangles": 10202,
+      "handles": {
+        "Buffer": 264,
+        "VertexArray": 41,
+        "Program": 22,
+        "Texture": 21,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.11,
+      "backingMiB": 77.69
+    },
+    {
+      "cycle": 2,
+      "id": "archive",
+      "geometries": 59,
+      "textures": 18,
+      "programs": 29,
+      "references": 34,
+      "phase": 0,
+      "calls": 52,
+      "triangles": 304392,
+      "handles": {
+        "Buffer": 357,
+        "VertexArray": 60,
+        "Program": 29,
+        "Texture": 22,
+        "Framebuffer": 10,
+        "Renderbuffer": 4
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.53,
+      "backingMiB": 89.19
+    },
+    {
+      "cycle": 2,
+      "id": "eater",
+      "geometries": 48,
+      "textures": 16,
+      "programs": 35,
+      "references": 44,
+      "phase": 0,
+      "calls": 17,
+      "triangles": 174860,
+      "handles": {
+        "Buffer": 304,
+        "VertexArray": 49,
+        "Program": 35,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.29,
+      "backingMiB": 87.85
+    },
+    {
+      "cycle": 2,
+      "id": "morning",
+      "geometries": 49,
+      "textures": 17,
+      "programs": 27,
+      "references": 33,
+      "phase": 0,
+      "calls": 82,
+      "triangles": 377486,
+      "handles": {
+        "Buffer": 359,
+        "VertexArray": 50,
+        "Program": 27,
+        "Texture": 21,
+        "Framebuffer": 9,
+        "Renderbuffer": 3
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 40.06,
+      "backingMiB": 79.71
+    },
+    {
+      "cycle": 2,
+      "id": "penumbra",
+      "geometries": 54,
+      "textures": 18,
+      "programs": 28,
+      "references": 29,
+      "phase": 0,
+      "calls": 23,
+      "triangles": 156690,
+      "handles": {
+        "Buffer": 334,
+        "VertexArray": 55,
+        "Program": 28,
+        "Texture": 22,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.51,
+      "backingMiB": 85.76
+    },
+    {
+      "cycle": 3,
+      "id": "second",
+      "geometries": 41,
+      "textures": 16,
+      "programs": 25,
+      "references": 28,
+      "phase": 0,
+      "calls": 78,
+      "triangles": 378224,
+      "handles": {
+        "Buffer": 280,
+        "VertexArray": 42,
+        "Program": 25,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [],
+      "owner": "second",
+      "heapMiB": 36.44,
+      "backingMiB": 70.04
+    },
+    {
+      "cycle": 3,
+      "id": "ocean",
+      "geometries": 40,
+      "textures": 17,
+      "programs": 22,
+      "references": 23,
+      "phase": 0,
+      "calls": 9,
+      "triangles": 10202,
+      "handles": {
+        "Buffer": 264,
+        "VertexArray": 41,
+        "Program": 22,
+        "Texture": 21,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.68,
+      "backingMiB": 77.69
+    },
+    {
+      "cycle": 3,
+      "id": "archive",
+      "geometries": 59,
+      "textures": 18,
+      "programs": 29,
+      "references": 34,
+      "phase": 0,
+      "calls": 52,
+      "triangles": 304392,
+      "handles": {
+        "Buffer": 357,
+        "VertexArray": 60,
+        "Program": 29,
+        "Texture": 22,
+        "Framebuffer": 10,
+        "Renderbuffer": 4
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37,
+      "backingMiB": 89.19
+    },
+    {
+      "cycle": 3,
+      "id": "eater",
+      "geometries": 48,
+      "textures": 16,
+      "programs": 35,
+      "references": 44,
+      "phase": 0,
+      "calls": 17,
+      "triangles": 174860,
+      "handles": {
+        "Buffer": 304,
+        "VertexArray": 49,
+        "Program": 35,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.73,
+      "backingMiB": 87.85
+    },
+    {
+      "cycle": 3,
+      "id": "morning",
+      "geometries": 49,
+      "textures": 17,
+      "programs": 27,
+      "references": 33,
+      "phase": 0,
+      "calls": 82,
+      "triangles": 377486,
+      "handles": {
+        "Buffer": 359,
+        "VertexArray": 50,
+        "Program": 27,
+        "Texture": 21,
+        "Framebuffer": 9,
+        "Renderbuffer": 3
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 40.45,
+      "backingMiB": 79.71
+    },
+    {
+      "cycle": 3,
+      "id": "penumbra",
+      "geometries": 54,
+      "textures": 18,
+      "programs": 28,
+      "references": 29,
+      "phase": 0,
+      "calls": 23,
+      "triangles": 156690,
+      "handles": {
+        "Buffer": 334,
+        "VertexArray": 55,
+        "Program": 28,
+        "Texture": 22,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 36.94,
+      "backingMiB": 85.76
+    },
+    {
+      "cycle": 4,
+      "id": "second",
+      "geometries": 41,
+      "textures": 16,
+      "programs": 25,
+      "references": 28,
+      "phase": 0,
+      "calls": 78,
+      "triangles": 378224,
+      "handles": {
+        "Buffer": 280,
+        "VertexArray": 42,
+        "Program": 25,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [],
+      "owner": "second",
+      "heapMiB": 36.84,
+      "backingMiB": 70.04
+    },
+    {
+      "cycle": 4,
+      "id": "ocean",
+      "geometries": 40,
+      "textures": 17,
+      "programs": 22,
+      "references": 23,
+      "phase": 0,
+      "calls": 9,
+      "triangles": 10202,
+      "handles": {
+        "Buffer": 264,
+        "VertexArray": 41,
+        "Program": 22,
+        "Texture": 21,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.02,
+      "backingMiB": 77.69
+    },
+    {
+      "cycle": 4,
+      "id": "archive",
+      "geometries": 59,
+      "textures": 18,
+      "programs": 29,
+      "references": 34,
+      "phase": 0,
+      "calls": 52,
+      "triangles": 304392,
+      "handles": {
+        "Buffer": 357,
+        "VertexArray": 60,
+        "Program": 29,
+        "Texture": 22,
+        "Framebuffer": 10,
+        "Renderbuffer": 4
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.29,
+      "backingMiB": 89.19
+    },
+    {
+      "cycle": 4,
+      "id": "eater",
+      "geometries": 48,
+      "textures": 16,
+      "programs": 35,
+      "references": 44,
+      "phase": 0,
+      "calls": 17,
+      "triangles": 174860,
+      "handles": {
+        "Buffer": 304,
+        "VertexArray": 49,
+        "Program": 35,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37,
+      "backingMiB": 87.85
+    },
+    {
+      "cycle": 4,
+      "id": "morning",
+      "geometries": 49,
+      "textures": 17,
+      "programs": 27,
+      "references": 33,
+      "phase": 0,
+      "calls": 82,
+      "triangles": 377486,
+      "handles": {
+        "Buffer": 359,
+        "VertexArray": 50,
+        "Program": 27,
+        "Texture": 21,
+        "Framebuffer": 9,
+        "Renderbuffer": 3
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 40.67,
+      "backingMiB": 79.71
+    },
+    {
+      "cycle": 4,
+      "id": "penumbra",
+      "geometries": 54,
+      "textures": 18,
+      "programs": 28,
+      "references": 29,
+      "phase": 0,
+      "calls": 23,
+      "triangles": 156690,
+      "handles": {
+        "Buffer": 334,
+        "VertexArray": 55,
+        "Program": 28,
+        "Texture": 22,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.1,
+      "backingMiB": 85.76
+    },
+    {
+      "cycle": 5,
+      "id": "second",
+      "geometries": 41,
+      "textures": 16,
+      "programs": 25,
+      "references": 28,
+      "phase": 0,
+      "calls": 78,
+      "triangles": 378224,
+      "handles": {
+        "Buffer": 280,
+        "VertexArray": 42,
+        "Program": 25,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [],
+      "owner": "second",
+      "heapMiB": 36.97,
+      "backingMiB": 70.04
+    },
+    {
+      "cycle": 5,
+      "id": "ocean",
+      "geometries": 40,
+      "textures": 17,
+      "programs": 22,
+      "references": 23,
+      "phase": 0,
+      "calls": 9,
+      "triangles": 10202,
+      "handles": {
+        "Buffer": 264,
+        "VertexArray": 41,
+        "Program": 22,
+        "Texture": 21,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.16,
+      "backingMiB": 77.69
+    },
+    {
+      "cycle": 5,
+      "id": "archive",
+      "geometries": 59,
+      "textures": 18,
+      "programs": 29,
+      "references": 34,
+      "phase": 0,
+      "calls": 52,
+      "triangles": 304392,
+      "handles": {
+        "Buffer": 357,
+        "VertexArray": 60,
+        "Program": 29,
+        "Texture": 22,
+        "Framebuffer": 10,
+        "Renderbuffer": 4
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.42,
+      "backingMiB": 89.19
+    },
+    {
+      "cycle": 5,
+      "id": "eater",
+      "geometries": 48,
+      "textures": 16,
+      "programs": 35,
+      "references": 44,
+      "phase": 0,
+      "calls": 17,
+      "triangles": 174860,
+      "handles": {
+        "Buffer": 304,
+        "VertexArray": 49,
+        "Program": 35,
+        "Texture": 20,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.13,
+      "backingMiB": 87.85
+    },
+    {
+      "cycle": 5,
+      "id": "morning",
+      "geometries": 49,
+      "textures": 17,
+      "programs": 27,
+      "references": 33,
+      "phase": 0,
+      "calls": 82,
+      "triangles": 377486,
+      "handles": {
+        "Buffer": 359,
+        "VertexArray": 50,
+        "Program": 27,
+        "Texture": 21,
+        "Framebuffer": 9,
+        "Renderbuffer": 3
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 40.78,
+      "backingMiB": 79.71
+    },
+    {
+      "cycle": 5,
+      "id": "penumbra",
+      "geometries": 54,
+      "textures": 18,
+      "programs": 28,
+      "references": 29,
+      "phase": 0,
+      "calls": 23,
+      "triangles": 156690,
+      "handles": {
+        "Buffer": 334,
+        "VertexArray": 55,
+        "Program": 28,
+        "Texture": 22,
+        "Framebuffer": 8,
+        "Renderbuffer": 2
+      },
+      "contextLost": false,
+      "error": 0,
+      "live": [
+        "second-mission"
+      ],
+      "owner": "second",
+      "heapMiB": 37.28,
+      "backingMiB": 85.76
+    }
+  ]
+}

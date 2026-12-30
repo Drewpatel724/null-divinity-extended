@@ -1,0 +1,32 @@
+precision highp float;
+varying vec2 coord;
+varying vec3 p;
+uniform vec3 uEye;
+uniform sampler2D uNoise,uStars,uCaustic;
+uniform float uOpen,uTime;
+void main(){
+  vec2 v=coord;
+  float h=length(v);
+  vec3 d=normalize(p-uEye);
+  vec2 uv=v+.19*d.xy;
+  vec2 slope=texture2D(uCaustic,.33*uv+vec2(.009,-.002)*uTime).gb-.5;
+  uv+=slope*.038;
+  float a=atan(v.y,v.x)+uTime*.082;
+  float scale=abs(fract(a*2.86479)-.5);
+  float seam=smoothstep(.01,.021,scale);
+  float jet=texture2D(uNoise,uv*.25-uTime*.011).g;
+  vec3 metal=vec3(.057,.104,.114)*(1.07+.33*sin(h*160.+a));
+  metal+=vec3(.55,.32,.071)*(.32+.46*scale)*smoothstep(.3,.84,h);
+  metal+=vec3(1.7,.65,.176)*exp(-15.*abs(h-.632-.011*jet))*.37;
+  metal=mix(vec3(.019,.034,.039),metal,seam);
+  float shore=length(uv+vec2(.15,.77))-.78;
+  vec3 c=mix(vec3(.001,.008,.031),vec3(.004,.128,.204),exp(-abs(shore)*4.));
+  c+=vec3(.14,1.,1.4)*.61*exp(-abs(shore+jet*.062)*23.);
+  c+=vec3(.064,.53,.84)*pow(.54*jet+.46*texture2D(uNoise,v*.75+.011*uTime).r,3.);
+  c+=vec3(.45,.56,.62)*texture2D(uStars,uv*.43).rgb*max(0.,shore);
+  float aperture=h-(uOpen*1.16-.06)*(1.+.036*cos(9.*a));
+  vec3 x=mix(c,metal,smoothstep(-.014,.014,aperture));
+  x+=vec3(.36,1.31,1.69)*.52*exp(-abs(aperture)*41.);
+  x+=vec3(.06,.48,.64)*.46*exp(-abs(h-.966)*52.);
+  gl_FragColor=vec4(x,1.);
+}

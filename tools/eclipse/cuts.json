@@ -1,0 +1,488 @@
+[
+ {
+  "shot": 1,
+  "id": "new-second",
+  "title": "Aster keeps moving",
+  "start": 58,
+  "end": 385,
+  "still": 246,
+  "offset": 0
+ },
+ {
+  "shot": 2,
+  "id": "new-second",
+  "title": "Lend time to the escapement",
+  "start": 642,
+  "end": 885,
+  "still": 840,
+  "offset": 327
+ },
+ {
+  "shot": 3,
+  "id": "new-second",
+  "title": "Shield Aster from the release",
+  "start": 1388,
+  "end": 1564,
+  "still": 1473,
+  "offset": 570
+ },
+ {
+  "shot": 4,
+  "id": "old-molt",
+  "title": "Stop the collapse",
+  "start": 174,
+  "end": 339,
+  "still": 235,
+  "offset": 746
+ },
+ {
+  "shot": 5,
+  "id": "old-vesper",
+  "title": "Shift into the living city",
+  "start": 64,
+  "end": 206,
+  "still": 125,
+  "offset": 911
+ },
+ {
+  "shot": 6,
+  "id": "old-armada",
+  "title": "Hurl a wreck through the seal",
+  "start": 65,
+  "end": 241,
+  "still": 174,
+  "offset": 1053
+ },
+ {
+  "shot": 7,
+  "id": "old-iris",
+  "title": "Race an accelerating lock",
+  "start": 51,
+  "end": 198,
+  "still": 141,
+  "offset": 1229
+ },
+ {
+  "shot": 8,
+  "id": "old-fleet",
+  "title": "Split the rescue fleet",
+  "start": 778,
+  "end": 953,
+  "still": 851,
+  "offset": 1376
+ },
+ {
+  "shot": 9,
+  "id": "old-fleet",
+  "title": "Reverse a wreck",
+  "start": 1940,
+  "end": 2150,
+  "still": 2118,
+  "offset": 1551
+ },
+ {
+  "shot": 10,
+  "id": "more-pelagos",
+  "title": "Skim the habitat",
+  "start": 450,
+  "end": 586,
+  "still": 577,
+  "offset": 1761
+ },
+ {
+  "shot": 11,
+  "id": "more-pelagos",
+  "title": "Wind up a drifting city",
+  "start": 2878,
+  "end": 3022,
+  "still": 2987,
+  "offset": 1897
+ },
+ {
+  "shot": 12,
+  "id": "old-ione",
+  "title": "Give Ione a new orbit",
+  "start": 2462,
+  "end": 2684,
+  "still": 2624,
+  "offset": 2041
+ },
+ {
+  "shot": 13,
+  "id": "more-orrery",
+  "title": "Absorb a pocket universe",
+  "start": 43,
+  "end": 288,
+  "still": 233,
+  "offset": 2263
+ },
+ {
+  "shot": 14,
+  "id": "more-pellicle",
+  "title": "Wake the Hollow Saint",
+  "start": 4990,
+  "end": 5134,
+  "still": 5097,
+  "offset": 2508
+ },
+ {
+  "shot": 15,
+  "id": "more-pellicle",
+  "title": "Pass into its pupil",
+  "start": 6142,
+  "end": 6292,
+  "still": 6227,
+  "offset": 2652
+ },
+ {
+  "shot": 16,
+  "id": "new-ocean",
+  "title": "Swim past the glass kite",
+  "start": 1142,
+  "end": 1356,
+  "still": 1279,
+  "offset": 2802
+ },
+ {
+  "shot": 17,
+  "id": "new-ocean",
+  "title": "Fly through the inverted city",
+  "start": 2470,
+  "end": 2674,
+  "still": 2617,
+  "offset": 3016
+ },
+ {
+  "shot": 18,
+  "id": "new-breaker",
+  "title": "Stop a wave and reverse the tide",
+  "start": 3533,
+  "end": 3996,
+  "still": 3813,
+  "offset": 3220
+ },
+ {
+  "shot": 19,
+  "id": "new-ocean",
+  "title": "Pull the breaker past the city",
+  "start": 5144,
+  "end": 5420,
+  "still": 5317,
+  "offset": 3683
+ },
+ {
+  "shot": 20,
+  "id": "new-ocean",
+  "title": "Share a second with the young",
+  "start": 5800,
+  "end": 5972,
+  "still": 5908,
+  "offset": 3959
+ },
+ {
+  "shot": 21,
+  "id": "more-umbra",
+  "title": "Catch the blue current",
+  "start": 3997,
+  "end": 4141,
+  "still": 4106,
+  "offset": 4131
+ },
+ {
+  "shot": 22,
+  "id": "new-archive",
+  "title": "Enter the Archive",
+  "start": 406,
+  "end": 584,
+  "still": 450,
+  "offset": 4275
+ },
+ {
+  "shot": 23,
+  "id": "new-archive",
+  "title": "Pass through a second universe",
+  "start": 1056,
+  "end": 1215,
+  "still": 1114,
+  "offset": 4453
+ },
+ {
+  "shot": 24,
+  "id": "more-parallax",
+  "title": "Freeze two past selves",
+  "start": 3509,
+  "end": 3632,
+  "still": 3581,
+  "offset": 4612
+ },
+ {
+  "shot": 25,
+  "id": "more-parallax",
+  "title": "Touch your reflection",
+  "start": 4654,
+  "end": 4798,
+  "still": 4746,
+  "offset": 4735
+ },
+ {
+  "shot": 26,
+  "id": "new-archive",
+  "title": "Reach the broken world",
+  "start": 2160,
+  "end": 2368,
+  "still": 2245,
+  "offset": 4879
+ },
+ {
+  "shot": 27,
+  "id": "new-archive",
+  "title": "Seal the breach",
+  "start": 7317,
+  "end": 7541,
+  "still": 7414,
+  "offset": 5087
+ },
+ {
+  "shot": 28,
+  "id": "new-eater",
+  "title": "The star is being eaten",
+  "start": 51,
+  "end": 253,
+  "still": 132,
+  "offset": 5311
+ },
+ {
+  "shot": 29,
+  "id": "new-eater",
+  "title": "Slingshot a shard through the gill",
+  "start": 1007,
+  "end": 1536,
+  "still": 1208,
+  "offset": 5513
+ },
+ {
+  "shot": 30,
+  "id": "new-eater",
+  "title": "Dive through the gills",
+  "start": 1772,
+  "end": 1941,
+  "still": 1868,
+  "offset": 6042
+ },
+ {
+  "shot": 31,
+  "id": "new-eater",
+  "title": "Release the brood",
+  "start": 3033,
+  "end": 3221,
+  "still": 3165,
+  "offset": 6211
+ },
+ {
+  "shot": 32,
+  "id": "new-eater",
+  "title": "Reverse the pulse",
+  "start": 4424,
+  "end": 4610,
+  "still": 4547,
+  "offset": 6399
+ },
+ {
+  "shot": 33,
+  "id": "new-eater",
+  "title": "Sever its tether",
+  "start": 4871,
+  "end": 5072,
+  "still": 4937,
+  "offset": 6585
+ },
+ {
+  "shot": 34,
+  "id": "old-wardens",
+  "title": "Reverse the ambush",
+  "start": 101,
+  "end": 245,
+  "still": 191,
+  "offset": 6786
+ },
+ {
+  "shot": 35,
+  "id": "old-custodian",
+  "title": "Bank nine lances and release",
+  "start": 83,
+  "end": 387,
+  "still": 326,
+  "offset": 6930
+ },
+ {
+  "shot": 36,
+  "id": "old-custodian",
+  "title": "Turn a bolt against its maker",
+  "start": 410,
+  "end": 585,
+  "still": 515,
+  "offset": 7234
+ },
+ {
+  "shot": 37,
+  "id": "old-horizon",
+  "title": "Cross the last surface",
+  "start": 38,
+  "end": 169,
+  "still": 138,
+  "offset": 7409
+ },
+ {
+  "shot": 38,
+  "id": "transit",
+  "title": "Fall towards the disk",
+  "start": 117,
+  "end": 331,
+  "still": 213,
+  "offset": 7540
+ },
+ {
+  "shot": 39,
+  "id": "transit",
+  "title": "Lend the rescue iris a second",
+  "start": 1364,
+  "end": 1624,
+  "still": 1524,
+  "offset": 7754
+ },
+ {
+  "shot": 40,
+  "id": "transit",
+  "title": "Dive through the magnets",
+  "start": 1978,
+  "end": 2194,
+  "still": 2130,
+  "offset": 8014
+ },
+ {
+  "shot": 41,
+  "id": "transit",
+  "title": "Measure time dilation",
+  "start": 3343,
+  "end": 3533,
+  "still": 3411,
+  "offset": 8230
+ },
+ {
+  "shot": 42,
+  "id": "transit",
+  "title": "Fire and freeze both fragments",
+  "start": 4443,
+  "end": 4800,
+  "still": 4650,
+  "offset": 8420
+ },
+ {
+  "shot": 43,
+  "id": "transit",
+  "title": "Catch two signals in the lens",
+  "start": 6339,
+  "end": 6547,
+  "still": 6418,
+  "offset": 8777
+ },
+ {
+  "shot": 44,
+  "id": "transit",
+  "title": "Race the open sail",
+  "start": 6870,
+  "end": 7083,
+  "still": 6959,
+  "offset": 8985
+ },
+ {
+  "shot": 45,
+  "id": "transit",
+  "title": "Answer Alcyone",
+  "start": 7400,
+  "end": 7641,
+  "still": 7532,
+  "offset": 9198
+ },
+ {
+  "shot": 46,
+  "id": "mirrors",
+  "title": "Send a memory around the hole",
+  "start": 8364,
+  "end": 8552,
+  "still": 8512,
+  "offset": 9439
+ },
+ {
+  "shot": 47,
+  "id": "mirrors",
+  "title": "Synchronize the returning images",
+  "start": 10125,
+  "end": 10385,
+  "still": 10200,
+  "offset": 9627
+ },
+ {
+  "shot": 48,
+  "id": "mirrors",
+  "title": "Fold the light into a bird",
+  "start": 10462,
+  "end": 10734,
+  "still": 10635,
+  "offset": 9887
+ },
+ {
+  "shot": 49,
+  "id": "more-interval",
+  "title": "Visit the keepers",
+  "start": 208,
+  "end": 352,
+  "still": 270,
+  "offset": 10159
+ },
+ {
+  "shot": 50,
+  "id": "new-first",
+  "title": "Find the family in the harbour",
+  "start": 1194,
+  "end": 1414,
+  "still": 1287,
+  "offset": 10303
+ },
+ {
+  "shot": 51,
+  "id": "new-first",
+  "title": "Accept the paper bird",
+  "start": 1445,
+  "end": 1650,
+  "still": 1584,
+  "offset": 10523
+ },
+ {
+  "shot": 52,
+  "id": "new-first",
+  "title": "Release the last clock",
+  "start": 2425,
+  "end": 2632,
+  "still": 2496,
+  "offset": 10728
+ },
+ {
+  "shot": 53,
+  "id": "new-first",
+  "title": "Fly beside the survivors",
+  "start": 3495,
+  "end": 3688,
+  "still": 3579,
+  "offset": 10935
+ },
+ {
+  "shot": 54,
+  "id": "new-first",
+  "title": "Lower the watch at sunrise",
+  "start": 3720,
+  "end": 4112,
+  "still": 4069,
+  "offset": 11128
+ }
+]

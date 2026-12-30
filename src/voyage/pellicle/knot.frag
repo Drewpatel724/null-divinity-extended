@@ -1,0 +1,36 @@
+varying vec3 vWorld,vNormal;
+varying vec2 vUv;
+void main(){
+  vec3 p=vWorld;
+  vec3 v=normalize(uEye-p),n=normalize(vNormal);
+  if(dot(n,v)<0.)n=-n;
+  float cell=floor(vUv.x);
+  float u=fract(vUv.x);
+  float s=vUv.y;
+  float w=1.-abs(u*2.-1.);
+  vec2 g=gas(vec2(u*.327+.63*cell,s*.98));
+  vec2 fine=gas(vec2(u*2.7,s*6.81)+g*.11);
+  vec2 veins=gas(vec2(u*4.7,s*.43)+g*.092);
+  float groove=smoothstep(.004,.126,w);
+  vec3 pulse=phase>3.5&&phase<4.5?tide:lamp;
+  if(power<-.1)pulse=vec3(1.,.073,.021);
+  if(power>.1)pulse=lamp;
+  vec3 base=mix(vec3(.018,.045,.063),vec3(.526,.348,.191),veins.x);
+  base*=.37+.27*g.y+.27*fine.y;
+  base*=groove*(.24+.61*veins.y+.22*sat(n.y));
+  float grazing=1.-sat(dot(v,n));
+  vec3 ray=reflect(-v,n);
+  float top=pow(sat(dot(ray,normalize(vec3(-.36,.53,.411)))),6.);
+  float front=pow(sat(dot(ray,normalize(vec3(.18,-.42,.63)))),13.);
+  vec3 pearl=mix(vec3(.217,.71,.83),vec3(.69,.78,.89),g.x);
+  base+=pearl*sq(grazing)*(.15+.28*sat(n.y));
+  base+=pearl*(top*.13+.34*front);
+  float strip=cone(u-.5,51.)+.29*cone(abs(u-.5)-.36,98.);
+  float eyelet=length(vec2((u-.5)*.62,s-.5));
+  float rim=cone(eyelet-.119,79.);
+  float shine=.68+.32*cos(uTime*3.41-7.*s+.42*cell);
+  base*=.36+.64*smoothstep(.0,.19,eyelet);
+  base+=pulse*glow*(strip*.82+rim*1.18+cone(eyelet,31.)*1.9)*shine;
+  base+=pulse*(glow*.13+1.617*abs(power))*cone(s-.5,12.);
+  gl_FragColor=vec4(haze(base,p),1.);
+}

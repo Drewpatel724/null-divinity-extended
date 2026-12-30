@@ -1,0 +1,39 @@
+NULL//DIVINITY
+The Second Hand   /   Version 2.0.0
+
+Extract the entire folder and open START-HERE.html in a current desktop
+browser with WebGL 2 and hardware acceleration. Choose “Play chapter 16”,
+then click the game or press Enter at its title.
+
+You begin facing Aster. Look through the window. Tap F when the harbour
+is ready to freeze, then press E when the child waves. Hold G to follow
+a bearing. P opens the flight guide, preview selector and settings.
+
+Choose “Full campaign” to begin at Chapter 1. Uses of Preview leave your
+campaign alone. The guide covers touch, controller and keyboard controls,
+optional challenges and the two routes through the ending. Hints are
+folded closed so you can discover them as you play.
+
+Your browser stores the last campaign chapter entrance for that particular
+address and profile. A local copy cannot see a different website’s saves.
+Some browsers restrict local files or storage. For a stable local address,
+run the following command inside this extracted player folder with Python 3
+and keep using the same browser profile and URL.
+
+    python3 -m http.server 7416 --bind 127.0.0.1
+
+    http://127.0.0.1:7416/START-HERE.html
+
+The game also runs independently in NULL-DIVINITY-The-Second-Hand.html.
+Press Y at the title for the expansion, or Enter to play the campaign.
+There is no sign-in, remote GPU requirement or network service.
+
+Play the 89.5-second gameplay reveal from the start page for optional
+English captions and five chapter links. It includes the ending. If your
+browser cannot decode its H.264 video, open Reveal-720p60.mp4 in a local
+media player. The Stills folder contains all ten 1920 × 1080 gameplay
+images. Still-Index.jpg shows their positions in the film.
+
+Flight includes flashing light, quick turns and sudden changes in scale.
+Reduced motion and quality adjustments are in the in-game guide.
+See Notices.txt for credits and licences.

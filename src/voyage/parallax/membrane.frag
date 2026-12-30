@@ -1,0 +1,53 @@
+varying vec3 vWorld,vN,vRest;
+varying vec4 vEtch;
+varying vec2 vJoint;
+varying float vMount;
+void main(){
+  vec3 i=vWorld-uEye;
+  float dist=length(i);
+  vec3 rd=i/max(.0001,dist);
+  vec2 p=vRest.xy;
+  vec2 d=max(vec2(0.),vEtch.zw-abs(vEtch.xy));
+  float edge=min(d.x,d.y),aa=max(.15,fwidth(edge));
+  float rim=1.-smoothstep(0.,.46+aa,edge);
+  vec2 grain=texture2D(uNoise,.0016*p+vJoint.y).rg;
+  vec4 etch=texture2D(uEtch,p*.005+vJoint.y);
+  vec3 N=normalize(vN+.018*vec3(grain.x-.5,grain.y-.5,0.));
+  vec3 R=reflect(rd,N);
+  vec3 edgeColor=mix(cool(),warm(),smoothstep(-10.,10.,p.x));
+  if(abs(vMount-7.)>.1){
+    float spec=pow(max(0.,dot(R,solarAxis())),17.)+pow(max(0.,dot(R,keyDir)),31.);
+    vec3 metal=mix(vec3(.18,.23,.26),vec3(.79,.46,.19),step(2.9,vMount));
+    float direct=.24+.6*max(dot(N,keyDir),0.);
+    vec3 paint=metal*(.53+.84*etch.r)*(direct+.13*rim+1.68*spec);
+    if(vMount>10.)paint=edgeColor*(.64+1.79*uShine);
+    gl_FragColor=vec4(paint,1.);
+    return;
+  }
+  vec3 T=refract(rd,N,.659);
+  float front=abs(dot(rd,N));
+  float fresnel=pow(sat(1.-front),4.);
+  float shift=(.005+.009*grain.y)*(vJoint.y-.5);
+  vec3 view=normalize(rd+vec3(shift,-shift,0.)+T*.006+vec3(.018*rim));
+  vec3 axis=solarAxis();
+  vec3 c=eclipse(view,heavens(view,axis,1.46),axis,solarRadius());
+  vec3 reflectance=textureLod(uStars,skyCoord(R),1.69).rgb;
+  reflectance*=reflectance;
+  reflectance+=cool()*(.027+.52*exp(-abs(R.y-.16)*31.));
+  float gleam=pow(max(dot(R,keyDir),0.),19.);
+  reflectance+=warm()*gleam;
+  c*=mix(vec3(.72,.87,.91),vec3(.86,.77,.74),grain.r);
+  c+=reflectance*(.24+1.07*fresnel);
+  float groove=1.-smoothstep(.34,.34+aa,abs(d.y-1.38));
+  float r=length(p);
+  float a=atan(p.y,p.x);
+  float ticks=smoothstep(.17,.91,cos(a*213.));
+  float bands=exp(-.78*abs(r-95.))+.51*exp(-.8*abs(r-107.));
+  float marks=(.37+ticks)*bands+.21*groove+.37*rim;
+  c*=1.-(.21+.17*grain.x)*rim;
+  c+=edgeColor*marks*(.23+etch.r*.34);
+  c+=edgeColor*(.32*etch.a+.063*grain.g);
+  c+=warm()*(.091+marks*.72)*uShine;
+  float opacity=sat(.314+.25*grain.y+.49*fresnel+rim*.48+.28*vJoint.x);
+  gl_FragColor=vec4(c,opacity);
+}

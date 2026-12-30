@@ -1,0 +1,53 @@
+{
+  "name": "null-divinity-extended",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NULL//DIVINITY — EXTENDED. A twenty-chapter flight through a collapsing universe, with an optional rescue around a rotating black hole.",
+  "scripts": {
+    "check": "tsc && npm run check:tools",
+    "check:tools": "tsc -p tsconfig.tools.json",
+    "build": "tsc && node tools/build.mjs",
+    "dev": "node tools/build.mjs --test && python3 -m http.server 4173 --directory test-web --bind 127.0.0.1",
+    "start": "python3 -m http.server 3000 --directory dist --bind 0.0.0.0",
+    "test": "tsx --test tests/*.test.ts",
+    "test:flight": "tsx tools/expedition.ts 60",
+    "test:cadence": "tsx tools/cadence.ts",
+    "test:rendezvous": "tsx tools/rendezvous.ts",
+    "test:choices": "tsx tools/save-matrix.ts && tsx tools/endings.ts && tsx tools/follow-hints.ts && tsx tools/aster-audit.ts",
+    "test:ui": "node tools/preview-ui.mjs",
+    "test:retail": "node tools/retail-preview.mjs",
+    "test:retail-flight": "node tools/retail-flight.mjs",
+    "test:browser": "node tools/full-flight.mjs",
+    "test:reveal": "tsx tools/reveal/check.ts",
+    "test:onboarding": "node tools/onboarding.mjs",
+    "test:expansion": "tsx tools/expansion-qa/run.ts",
+    "test:cut": "tsx tools/eclipse/check.ts extended",
+    "test:production": "node tools/release-check.mjs",
+    "test:delivery": "node tools/delivery-check.mjs",
+    "test:pacing": "node tools/pacing.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "@fontsource/oxanium": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.0",
+    "@vercel/analytics": "2.0.1",
+    "@vercel/blob": "3.0.1",
+    "@vercel/functions": "4.0.9",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.180.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://null-divinity-extended.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drewpatel724/null-divinity-extended.git"
+  }
+}

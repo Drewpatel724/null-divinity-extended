@@ -1,0 +1,187 @@
+/* Keep both starting points on the opening sky. The same gold used on
+   the launch window identifies the five new chapters and the side flight. */
+#entry {
+  bottom:max(3.6vh,env(safe-area-inset-bottom));pointer-events:auto;
+  width:min(clamp(548px,44vw,840px),calc(100vw - 34px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  text-shadow:0 1px 4px #000,0 0 15px #000
+}
+#entry .identity {margin:0 0 clamp(17px,2.4vh,36px);position:relative}
+#entry .identity:before {
+  content:'';position:absolute;inset:0;filter:blur(12px);
+  background:radial-gradient(ellipse 65% 88%,#000916cc,#00091874 61%,transparent)
+}
+#entry button {text-shadow:inherit}
+#hud:not(.intro) #entry,.paused #entry {pointer-events:none}
+.launches {display:flex;width:100%;gap:clamp(12px,1.15vw,23px);justify-content:center}
+.launches button {
+  --accent:var(--cyan);--wash:rgba(20,91,118,.34);
+  flex:1;min-width:0;max-width:50%;justify-content:space-between;position:relative;
+  min-height:clamp(66px,8.8vh,96px);padding:10px clamp(16px,1.35vw,27px);gap:6px;
+  color:var(--accent);text-transform:uppercase;font:500 clamp(15px,1.18vw,23px)/1.15 Ox,sans-serif;
+  text-align:left;letter-spacing:.07em;isolation:isolate
+}
+#preview {--accent:#ffda9f;--wash:rgba(172,98,36,.28)}
+.launches button::before,.launches button::after {
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)
+}
+.launches button::before {background:var(--accent);opacity:.45;transition:opacity .2s}
+.launches button::after {
+  inset:1px 1px 1px 3px;background:linear-gradient(107deg,var(--wash),transparent 92%),#030c17f2
+}
+.launches button:is(:hover,:focus-visible):before,.gamepad .launches button:focus:before {opacity:1}
+.launches button:is(:hover,:focus-visible):after,.gamepad .launches button:focus:after {background:linear-gradient(107deg,var(--wash) 10%,transparent),#0c1b2b}
+.launches small {
+  display:block;margin-top:5px;letter-spacing:.015em;text-transform:none;color:#e1ecf7;
+  font:500 clamp(13px,.96vw,18px)/1.2 Space,sans-serif
+}
+#entry kbd,.helpLabel kbd,.gamepad #continue:after {
+  color:inherit;font:500 clamp(11px,.75vw,14px)/1.2 Mono,monospace;letter-spacing:0;
+  padding:2px 5px;min-width:20px;border:1px solid currentColor;border-radius:2px;
+  opacity:.88;text-align:center;text-transform:none
+}
+#entry.linked #campaignKey,.touchscreen #entry kbd,.touchscreen .helpLabel kbd {display:none}
+.gamepad #continue:after {content:'RB'}
+#shortcuts {display:flex;justify-content:center;align-items:center;margin-top:clamp(4px,.8vh,14px)}
+#shortcuts button,#hud.intro #hudbar #help {
+  min-height:44px;gap:9px;padding:4px 16px;color:#e1eefb;
+  letter-spacing:.045em;font:500 clamp(13px,.93vw,18px)/1.25 Space,sans-serif
+}
+#shortcuts button svg {color:#ffda9f;width:22px;height:22px}
+#shortcuts button:hover,#hud.intro #hudbar #help:hover {color:var(--cyan)}
+#saveNotice {
+  margin:0;color:#bdcde0;font:500 clamp(12px,.86vw,16px)/1.4 Space,sans-serif;letter-spacing:.035em
+}
+.helpLabel,.intro #help>svg {display:none}
+.intro .helpLabel {display:flex;align-items:center;gap:9px}
+#hud.intro {
+  display:flex;align-items:flex-start;gap:18px;
+  padding:max(calc(var(--pad)*.75 - 6px),env(safe-area-inset-top)) max(calc(var(--pad) - 8px),env(safe-area-inset-right))
+          0 max(var(--pad),env(safe-area-inset-left))
+}
+#hud.intro #hudbar,#hud.intro #continue {position:relative;inset:auto}
+#hud.intro #hudbar {margin-left:auto;flex-shrink:0}
+#hud.intro #hudbar #help {width:auto;border-radius:0;opacity:1;padding-inline:10px}
+#hud.intro #hudbar button {height:44px;width:44px}
+#hud.intro #continue {min-height:44px;max-width:none;min-width:0;text-align:left;padding-block:5px}
+#continue:before {flex-shrink:0}
+.gamepad #hudbar button:focus,.gamepad #entry button:focus,.gamepad #continue:focus,
+.gamepad #guide :is(input,select,button):focus {outline:1px solid var(--cyan);outline-offset:3px}
+#guide :is(button,select,input) {scroll-margin:16px}
+#guide .preferences label {min-height:32px}
+#showcases h2 {margin-bottom:10px}
+#showcases p {margin:0 0 20px;font-size:14px;line-height:1.4;color:#d6e6f5;text-wrap:balance}
+#flightList {border-top:1px solid #d7e4ff42}
+#flightList button {
+  display:grid;grid-template-columns:56px 1fr 40px;justify-items:start;gap:10px;
+  width:100%;min-height:70px;text-align:left;padding:10px 0;touch-action:pan-y;
+  color:#f0f7ff;border-bottom:1px solid #d7e4ff33;font:500 17px/1.2 Ox,sans-serif
+}
+.flightIndex {font:500 16px Mono,monospace;color:#ffda9f;justify-self:center}
+.flightIndex svg {display:block;width:27px;height:27px}
+#flightList small {display:block;font:500 14px/1.3 Space,sans-serif;color:#c3d5e6;margin-top:3px}
+#flightList button>svg {color:#ffda9f;transition:transform .2s}
+#flightList button:is(:hover,:focus-visible),.gamepad #flightList button:focus {background:#13355066;color:var(--cyan)}
+#flightList button:is(:hover,:focus-visible)>svg {transform:translateX(4px)}
+@media(max-width:700px){
+  #hud.intro {padding:max(6px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left));gap:8px}
+  #hud.intro #hudbar #help {padding-inline:5px;font-size:12px}
+  #entry .identity {margin-bottom:14px}
+  .launches button {padding-inline:13px;letter-spacing:.045em;font-size:14px}
+  #flightList button {grid-template-columns:36px 1fr 26px;gap:6px;font-size:15px}
+  #flightList small {font-size:13px}
+}
+@media(max-width:549px){
+  #hud.intro {flex-direction:column;gap:1px}
+  #hud.intro #hudbar {order:-1;max-width:100%}
+  #entry {width:min(365px,calc(100vw - 36px))}
+  .intro .shade {background:linear-gradient(180deg,#00040bbe,transparent 23%,transparent 48%,#010716c2 80%,#010716e0)}
+  .launches {flex-direction:column;gap:9px}
+  .launches button {max-width:none;min-height:57px;padding:9px 16px}
+  .launches small {margin-top:3px}
+  #shortcuts {width:100%;gap:6px;justify-content:space-evenly}
+  #shortcuts button {padding-inline:4px;font-size:12px;gap:6px}
+  #shortcuts button svg {width:18px;height:18px}
+  #showcases p {font-size:13px;margin-bottom:14px}
+  #flightList button {min-height:63px}
+}
+@media(max-height:520px){
+  #entry {bottom:max(1vh,env(safe-area-inset-bottom))}
+  #entry .identity {margin-bottom:8px}
+  .identity .titleMark {width:min(84vw,79vh)}
+  .launches button {min-height:51px;padding-block:7px;font-size:14px}
+  .launches small {font-size:12px;margin-top:3px}
+  #shortcuts {margin-top:0}
+  #saveNotice {display:none}
+  .intro .shade {background:linear-gradient(180deg,#010617b3,transparent 28%,transparent 51%,#000313d9)}
+  #flightList button {min-height:55px;padding-block:8px}
+}
+/* On a phone, expose motion and graphics options before the tall control
+   reference. Only the title changes order. In flight keep the hints first. */
+@media(max-height:590px),(orientation:portrait){
+  .intro #guideBody {display:flex;flex-direction:column}
+  .intro #guideTitle {order:-2}
+  .intro #guideBody .preferences {order:-1;row-gap:5px;margin-bottom:12px}
+}
+#previewBar {
+  display:flex;align-items:center;gap:13px;font:500 13px Space,sans-serif;
+  border-top:1px solid #b3deff2e;margin-top:14px;padding:13px 0 0
+}
+#previewList {
+  font:500 13px Space,sans-serif;pointer-events:auto;width:236px;max-width:61%;background:#0e1b29;
+  color:#ffe2c3;border:1px solid #efba8066;padding:5px 8px;min-height:34px
+}
+#previewList:focus-visible {outline:1px solid #ffdab2;outline-offset:4px}
+#previewGo {padding:8px 0;color:#ffdab2;margin-left:auto}
+#previewGo:hover {color:white}
+.gamepad #previewGo:before,.gamepad.previewing #restart:before {
+  content:'Y';font:12px Mono,monospace;border:1px solid currentColor;padding:1px 4px;margin-right:7px
+}
+.gamepad.previewing #restart:before {content:'B'}
+#hud.recovering #previewBar {visibility:hidden}
+#hud.sunrise #instruments>:not(#timeline),#hud.mortal #chronoPad,#hud.mortal #actPad button:not([data-touch="KeyG"]) {display:none}
+#hud.sunrise #timeline {opacity:.5}
+@media(min-width:626px) and (min-height:600px) and (max-height:790px){
+  #guide {padding:14px 0}
+  #guide h2 {margin:17px 0 13px}
+  #guide .row {height:36px}
+  #guide #guideText {margin:14px 0}
+  #guide #bookmarks,#guide #previewBar {padding-top:10px;margin-top:10px}
+  #guide footer {margin-top:18px}
+}
+@media(max-width:625px){
+  #previewBar {gap:8px}
+  #previewBar>label {display:none}
+  #previewList,#chapter {padding:6px 4px;min-width:0;max-width:none;flex:1}
+  #previewList,#chapter,#previewGo,#loadChapter {min-height:40px}
+  #previewGo,#loadChapter {white-space:nowrap;padding-left:0}
+}
+@media(max-width:400px){
+  #previewList,#chapter,#previewGo,#loadChapter {font-size:12px}
+  #hud.gamepad #previewBar {flex-wrap:wrap}
+  #hud.gamepad #previewList {flex-basis:100%}
+  #hud.gamepad #restart {letter-spacing:.09em}
+  #hud.gamepad #resume {padding-inline:18px}
+}
+/* Let the clock follow wrapped objectives instead of painting into them.
+   The rangefinder and touch controls stay in screen space. */
+@media(orientation:portrait),(max-width:840px),(max-height:500px){
+  #hud.touchscreen:not(.beyond) #instruments {
+    display:flex;flex-direction:column;align-items:flex-start;
+    padding-top:calc(var(--pad)*.75 + env(safe-area-inset-top));
+    padding-left:calc(var(--pad) + env(safe-area-inset-left))
+  }
+  #hud.touchscreen:not(.beyond) :is(.objective,#timeline,#chronos) {
+    position:static;transform:none;margin:0 0 6px
+  }
+  #hud.touchscreen:not(.beyond) #timeline .clock {display:none}
+  #hud.touchscreen:not(.beyond) #chronos {font-size:9px;letter-spacing:.17em;width:110px}
+  #hud.touchscreen:not(.beyond) #timebar {margin-left:0}
+}
+@media(max-width:599px) and (orientation:portrait){
+  #hud .objective {max-width:min(57vw,calc(100vw - 148px))}
+  #hud:has(#enterXR:not([hidden])) .objective {max-width:calc(100vw - 183px)}
+  #hud #quest {letter-spacing:.17em;text-wrap:balance}
+  #hud #alert {margin-bottom:7px;letter-spacing:.08em}
+  #hud #tips {text-wrap:balance}
+}

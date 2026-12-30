@@ -1,0 +1,91 @@
+<a class="skip" href="#viewer">Skip to film</a>
+<header class="frame top">
+ <a href="START-HERE.html" aria-label="NULL DIVINITY, start here">@MARK@</a>
+ <nav aria-label="Edition"><a href="Studio-Notes.html">Studio notes</a><a class="campaign" href="@GAME@?chapter=16">Play<span> the expansion</span> @UPRIGHT@</a></nav>
+</header>
+<main class="frame">
+ <div class="bill">
+   <div class="eyebrow">Screening room</div>
+   <h1>The Second Hand</h1>
+   <small>Gameplay reveal <i></i> 89.5 seconds <i></i> 60 fps</small>
+ </div>
+ <div class="stage">
+  <section class="view" id="viewer" aria-label="Film and flight data">
+   <figure>
+    <video id="film" controls playsinline preload="metadata" poster="@POSTER@" src="@BASE@.mp4" aria-label="The Second Hand gameplay reveal" aria-describedby="caption">
+     <a href="@BASE@.mp4">Open the film</a>
+    </video>
+    <figcaption class="sr-only" id="caption">A child waves in a frozen harbour. A mechanical pilot borrows seconds to rescue a city, visit dead worlds, enter a living star system and return home. Descriptive English captions are available.</figcaption>
+   </figure>
+   <p id="failure" hidden>The film could not load. Keep this page beside both MP4 files in the extracted edition, or <a href="Reveal-720p60.mp4">open the 720p copy</a>.</p>
+   <div class="deck">
+    <div class="transport">
+     <div class="steps">
+      <button id="back" title="Back one frame (left arrow)" aria-label="Back one frame" aria-keyshortcuts="ArrowLeft"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14m14 0L9 12l10-7Z"/></svg></button>
+      <button id="toggle" title="Play or pause (K)" aria-label="Play" aria-keyshortcuts="k"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4v16l14-8Z"/></svg></button>
+      <button id="forward" title="Forward one frame (right arrow)" aria-label="Forward one frame" aria-keyshortcuts="ArrowRight"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 19l10-7L5 5Z"/></svg></button>
+     </div>
+     <span id="counter" title="Film time in minutes, seconds and frames" aria-label="Film timecode">00:00:00</span>
+     <div class="right">
+      <button id="cc" title="English descriptive captions (C)" aria-pressed="false" aria-label="English captions" aria-keyshortcuts="c">CC</button>
+      <select id="copy" aria-label="Movie resolution"><option value="@BASE@.mp4">1080p</option><option value="Reveal-720p60.mp4">720p</option></select>
+     </div>
+    </div>
+    <div class="timeline" id="rail">
+     <div id="paint"></div>
+     <div id="ticks"></div>
+     <input id="scrub" type="range" aria-label="Film frame" min="0" max="5369" value="0" step="1">
+    </div>
+    <div class="chapters" id="chapters" role="group" aria-label="Jump to a chapter"></div>
+   </div>
+   <div class="clockwork" role="group" aria-label="Current game state">
+    <div class="ticker"><span class="label">World</span><strong id="world"></strong><small id="mode"></small></div>
+    <div class="ticker independent"><span class="label" id="dialName">Aster</span><strong id="dial"></strong><small id="loan"></small></div>
+    <div class="flight"><span class="label">Flight</span><strong id="speed"></strong><small id="age"></small></div>
+    <div class="held"><span class="label">Held controls</span><span id="keys"></span></div>
+   </div>
+  </section>
+  <aside aria-label="Edit" class="edit">
+   <div class="take">
+    <div class="loghead"><div class="eyebrow" id="chapter"></div><span class="count" id="ordinal"></span></div>
+    <h2 id="title"></h2>
+    <p id="note"></p>
+    <div class="tools">
+     <a class="text-link" id="visit" href="@GAME@?chapter=16" target="_blank" rel="noopener"><span>Play chapter 16</span> @UPRIGHT@</a>
+     <div class="steps">
+      <button id="prev" title="Previous shot ([)" aria-label="Previous shot" aria-keyshortcuts="["><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button id="next" title="Next shot (])" aria-label="Next shot" aria-keyshortcuts="]"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+     </div>
+    </div>
+   </div>
+   <h3 class="label loghead">Shot list <span>Start time</span></h3>
+   <nav id="list" aria-label="Shot list"></nav>
+  </aside>
+ </div>
+ <section class="behind">
+  <div>
+   <h2>Inside the cut</h2>
+   <p>These 24 shots come from five first-person flights. A scripted pilot uses the game’s controls. The view follows the suit, with the HUD hidden. The only picture edits are cuts.</p>
+   <p>The readings come from replaying those flights at 60 steps a second. A cut may skip time or enter a new chapter. World and local clocks read seconds in that chapter. Flight speed uses local game units per second.</p>
+  </div>
+  <div>
+   <h2>Watch the clocks</h2>
+   <p>Pause on the first wave. Advance a frame. The harbour stands still while Aster’s clock moves on. Later, the green readout follows whoever has borrowed a second. A dash means no clock is selected.</p>
+   <p>Held controls show sustained inputs. A tap can change the timeline or stop the world without appearing in that list. Full-screen playback and video seeking depend on the browser and decoder.</p>
+  </div>
+  <div>
+   <h2>At the controls</h2>
+   <dl class="shortcuts">
+    <div><dt>Play or pause</dt><dd><kbd>K</kbd></dd></div>
+    <div><dt>Pause and step</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+    <div><dt>Change shot</dt><dd><kbd>[</kbd> <kbd>]</kbd></dd></div>
+    <div><dt>English captions</dt><dd><kbd>C</kbd></dd></div>
+   </dl>
+   <p>Timecode counts minutes, seconds and frames. Select a shot to seek to its first frame.</p>
+  </div>
+ </section>
+</main>
+<footer class="frame foot"><small>Null // Divinity &nbsp;·&nbsp; The Second Hand</small>
+ <nav aria-label="Media files"><a href="@BASE@.mp4" download>1080p film</a><a href="Reveal-720p60.mp4" download>720p film</a><a href="@BASE@.en.vtt" download>Captions</a><a href="Flight-Guide.html">Flight guide</a></nav>
+</footer>
+<script type="application/json" id="telemetry">@DATA@</script>
