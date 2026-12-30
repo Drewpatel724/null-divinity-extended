@@ -4,11 +4,20 @@
 
 **[Play now](https://null-divinity-extended.vercel.app/)** · [Start at Chapter 16](https://null-divinity-extended.vercel.app/?chapter=16) · [Fly Penumbra](https://null-divinity-extended.vercel.app/?preview=penumbra) · [Watch the reveal and get the offline game](https://github.com/Drewpatel724/null-divinity-extended/releases/tag/v3.0.0)
 
-You wake up falling through a broken sphere. A voice in the suit says you’ve already destroyed this universe 7,429 times. You can hold the entire sky still.
+At the end of NULL//DIVINITY, you could save 2,048 families. I wanted you to meet one.
 
-Then somebody waves.
+Fly up to a ship called Aster. Stop the harbor clock. Through the glass, a child raises her hand.
 
-In this first-person flight game you can stop time and give it back to **one thing**. Wind a mechanism while the rest of a harbour stays frozen. Dive through a wave, rewind the flood and change which way the water runs. Fly into a creature that eats light. Carry the consequences all the way to morning.
+**You can wave back.**
+
+## Choose your starting point
+
+| From the title screen | Key | Where you’ll start |
+| --- | --- | --- |
+| Begin campaign | **Enter** | Chapter 1 of the full 20-chapter story |
+| Play extended | **Y** | Chapter 16, *The Second Hand*, immediately after the original ending |
+| Fly Penumbra | **U** | A standalone rescue around a spinning black hole |
+| Showcases | **O** | Six scenes you can explore without changing your campaign save |
 
 <a href="https://null-divinity-extended.vercel.app/?preview=penumbra"><img width="49%" src="media/extended/arc.webp" alt="One pulse takes two routes around a rotating black hole in Penumbra."></a>
 <a href="https://null-divinity-extended.vercel.app/?chapter=16"><img width="49%" src="media/extended/window.webp" alt="A parent and child appear behind the window of a moving launch in a frozen port."></a>
@@ -21,7 +30,7 @@ At the title press **Y** for **Play extended**. Look at Aster’s window. Press 
 
 **U** opens Penumbra. Send a pulse with **E**, then hold **I**. Watch the band cross the disk and listen to the watch. Hit **F** and the light stops mid-flight.
 
-**Begin campaign** starts at the beginning. **Continue** appears once there’s another saved entrance. **Showcases** opens all six new starting points, even on the first visit. These flights use their own history and leave your campaign log alone. Saves stay on this site in this browser. A different domain has a separate log.
+**Continue** appears once there’s another saved entrance. **Showcases** opens all six new starting points, even on the first visit. These flights use their own history and leave your campaign log alone. Saves stay on this site in this browser. A different domain has a separate log.
 
 | Fly | Change the world | Suit |
 | --- | --- | --- |
